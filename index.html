@@ -255,7 +255,6 @@
   <!-- Hero Section -->
   <section id="top" class="relative pt-10 pb-8 px-4 sm:px-6">
     <div class="max-w-4xl mx-auto text-center">
-      <!-- Crown Badge -->
       <div class="inline-flex items-center justify-center mb-2">
         <svg class="w-12 h-9 sm:w-14 sm:h-11 text-purple-300 drop-shadow-[0_0_16px_rgba(192,132,252,0.85)]" viewBox="0 0 64 48" fill="currentColor" aria-hidden="true">
           <path d="M8 38L3 12l15 11L32 7l14 16 15-11-5 26H8zm2 4h44v4H10v-4z" />
@@ -939,7 +938,6 @@
   <!-- Interactive Aim & Frame Calculators -->
   <section id="calculators" class="px-4 sm:px-6 py-8">
     <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <!-- Better Aim: eDPI & cm/360 Calculator -->
       <div class="liquid-glass rounded-3xl p-6 sm:p-7">
         <span class="text-xs font-display uppercase tracking-widest text-purple-300">Better Aim Lab</span>
         <h3 class="font-display font-bold text-xl sm:text-2xl text-white mt-1">
@@ -980,7 +978,6 @@
         </div>
       </div>
 
-      <!-- 300FPS+ Frame Time & Cap Calculator -->
       <div class="liquid-glass rounded-3xl p-6 sm:p-7">
         <span class="text-xs font-display uppercase tracking-widest text-purple-300">300FPS+ Lab</span>
         <h3 class="font-display font-bold text-xl sm:text-2xl text-white mt-1">
@@ -1173,7 +1170,6 @@
         <div id="orderSummaryText" class="text-xs sm:text-sm text-purple-100 font-semibold"></div>
         <div id="buyerPaymentInstructionsBox" class="rounded-xl bg-black/55 border border-white/15 p-3 text-xs text-purple-200/90 leading-relaxed"></div>
 
-        <!-- Card Payment Action Box -->
         <div id="cardPaymentActionBox" class="hidden rounded-xl bg-purple-950/55 border border-purple-300/35 p-3.5 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-display font-bold uppercase tracking-wider text-purple-200">Card Checkout (Visa / MasterCard)</span>
@@ -1199,7 +1195,6 @@
           </div>
         </div>
 
-        <!-- Unlocked Instant Download Box (Shown ONLY after Payment Success) -->
         <div id="unlockedPaidPackBox" class="hidden rounded-xl bg-emerald-950/60 border border-emerald-400/50 p-3.5 space-y-2">
           <div class="text-xs font-display font-bold uppercase tracking-wider text-emerald-300">
             Payment Verified — Pack Unlocked!
@@ -1270,8 +1265,8 @@
           <h3 class="font-display font-bold text-2xl sm:text-3xl text-white mt-0.5">
             Free Optimizations
           </h3>
-          <p class="text-xs sm:text-sm text-purple-100/80 mt-1">
-            Add all your free optimization tools here — they save automatically in your browser and appear in Search Tools.
+          <p id="freeOptimizationsSubtitle" class="text-xs sm:text-sm text-purple-100/80 mt-1">
+            Download uploaded free optimization tools directly.
           </p>
         </div>
 
@@ -1293,19 +1288,19 @@
         </div>
       </div>
 
-      <!-- Add Free Optimize Tool Form -->
-      <form id="addFreeToolForm" class="mt-5 rounded-2xl bg-black/45 border border-white/15 p-4 sm:p-5">
+      <!-- Add Free Optimize Tool Form (Host Only) -->
+      <form id="addFreeToolForm" class="hidden mt-5 rounded-2xl bg-black/45 border border-white/15 p-4 sm:p-5">
         <div class="text-xs font-display font-bold uppercase tracking-wider text-purple-300 mb-3">
-          + Add Free Optimize Tool
+          + Add Free Optimize Tool (Host Only)
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div>
             <label for="freeToolNameInput" class="block text-xs text-purple-200/80 mb-1">Tool Name *</label>
             <input
               id="freeToolNameInput"
               type="text"
               required
-              placeholder="e.g. ISLC Standby Cleaner"
+              placeholder="e.g. Mem Reduct"
               class="w-full rounded-xl bg-black/60 border border-white/20 focus:border-purple-400 focus:outline-none px-3.5 py-2 text-sm text-white"
             />
           </div>
@@ -1314,7 +1309,35 @@
             <input
               id="freeToolCategoryInput"
               type="text"
-              placeholder="e.g. Zero Delay / 300FPS+ / Android"
+              placeholder="e.g. Zero Delay / 300FPS+"
+              class="w-full rounded-xl bg-black/60 border border-white/20 focus:border-purple-400 focus:outline-none px-3.5 py-2 text-sm text-white"
+            />
+          </div>
+          <div>
+            <label for="freeToolFileInput" class="block text-xs text-purple-200/80 mb-1">Upload File (.rar, .zip, .exe, .bat)</label>
+            <input
+              id="freeToolFileInput"
+              type="file"
+              class="w-full rounded-xl bg-black/60 border border-white/20 focus:border-purple-400 focus:outline-none px-3 py-1.5 text-xs text-purple-100 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-purple-500/40 file:text-white hover:file:bg-purple-500/60"
+            />
+          </div>
+          <div>
+            <label for="freeToolUrlInput" class="block text-xs text-purple-200/80 mb-1">Or Direct Download Link</label>
+            <input
+              id="freeToolUrlInput"
+              type="text"
+              placeholder="https://... download link"
+              class="w-full rounded-xl bg-black/60 border border-white/20 focus:border-purple-400 focus:outline-none px-3.5 py-2 text-sm text-white"
+            />
+          </div>
+        </div>
+        <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="freeToolDescInput" class="block text-xs text-purple-200/80 mb-1">Description</label>
+            <input
+              id="freeToolDescInput"
+              type="text"
+              placeholder="What does this free optimize tool improve?"
               class="w-full rounded-xl bg-black/60 border border-white/20 focus:border-purple-400 focus:outline-none px-3.5 py-2 text-sm text-white"
             />
           </div>
@@ -1328,72 +1351,22 @@
             />
           </div>
         </div>
-        <div class="mt-3">
-          <label for="freeToolDescInput" class="block text-xs text-purple-200/80 mb-1">Description</label>
-          <input
-            id="freeToolDescInput"
-            type="text"
-            placeholder="What does this free optimize tool improve?"
-            class="w-full rounded-xl bg-black/60 border border-white/20 focus:border-purple-400 focus:outline-none px-3.5 py-2 text-sm text-white"
-          />
-        </div>
         <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <span class="text-[11px] text-purple-200/70">Saved automatically on this device</span>
+          <span class="text-[11px] text-purple-200/70">Uploaded files &amp; links save automatically and download directly</span>
           <button
             type="submit"
             class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-fuchsia-500 hover:from-purple-400 hover:to-fuchsia-400 text-white border border-white/30 font-display font-bold text-xs sm:text-sm cursor-pointer"
           >
-            + Add to Free Optimizations
+            + Add Free Optimization
           </button>
         </div>
       </form>
 
-      <!-- Free Optimize Pack v1.0 (.RAR) Card -->
-      <div id="freePackV1Card" class="mt-5 rounded-2xl bg-gradient-to-r from-purple-900/35 via-fuchsia-900/25 to-black/50 border border-purple-300/35 p-4 sm:p-5">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <span class="text-[11px] font-display uppercase tracking-widest text-purple-300">Free .RAR Pack</span>
-            <h4 class="font-display font-bold text-lg sm:text-xl text-white mt-0.5">
-              Raptor Optimize Pack v1.0 (.RAR)
-            </h4>
-            <p class="text-xs sm:text-sm text-purple-100/80 mt-1">
-              Put <code class="text-purple-200">Raptor-Optimize-Pack-v1.0.rar</code> in your site folder or paste a direct download link below.
-            </p>
-          </div>
-          <a
-            id="freePackV1DownloadLink"
-            href="Raptor-Optimize-Pack-v1.0.rar"
-            download="Raptor-Optimize-Pack-v1.0.rar"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-fuchsia-500 hover:from-purple-400 hover:to-fuchsia-400 text-white font-display font-bold text-xs sm:text-sm border border-white/30 text-center shrink-0"
-          >
-            Download Pack v1.0 (.RAR)
-          </a>
-        </div>
-
-        <div class="mt-3.5 pt-3.5 border-t border-white/10 flex flex-col sm:flex-row gap-2.5">
-          <input
-            id="freePackV1UrlInput"
-            type="text"
-            placeholder="Paste Google Drive / MediaFire / GitHub .rar link (or leave blank for local .rar file)"
-            class="flex-1 rounded-xl bg-black/60 border border-white/20 focus:border-purple-400 focus:outline-none px-3.5 py-2 text-xs sm:text-sm text-white"
-          />
-          <button
-            id="saveFreePackV1UrlBtn"
-            type="button"
-            class="liquid-glass-pill px-4 py-2 rounded-xl text-xs font-semibold text-white hover:brightness-110 cursor-pointer shrink-0"
-          >
-            Save .RAR Link
-          </button>
-        </div>
-      </div>
-
-      <!-- Saved Free Tools List -->
+      <!-- Uploaded Free Tools List Only -->
       <div class="mt-6">
         <div class="flex items-center justify-between gap-2 mb-3">
-          <span class="text-xs font-display uppercase tracking-wider text-purple-200">Your Free Optimization Tools</span>
-          <span id="freeToolsCountBadge" class="text-xs text-purple-300/80">2 tools</span>
+          <span class="text-xs font-display uppercase tracking-wider text-purple-200">Uploaded Free Optimizations</span>
+          <span id="freeToolsCountBadge" class="text-xs text-purple-300/80">0 items</span>
         </div>
         <div id="freeToolsListGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
       </div>
@@ -1416,9 +1389,9 @@
       </p>
 
       <div id="lockedHostEmailBanner" class="mt-3 rounded-xl bg-black/55 border border-purple-400/35 px-3.5 py-2.5 text-xs text-purple-100 flex items-center justify-between gap-2">
-        <span id="lockedHostEmailDisplay">No Gmail locked yet: the first Gmail you sign in with becomes the only authorized Host.</span>
+        <span id="lockedHostEmailDisplay"></span>
         <button id="changeLockedHostEmailBtn" type="button" class="text-[11px] font-semibold text-amber-300 hover:text-white underline shrink-0 cursor-pointer">
-          Reset Lock
+          Verify Lock
         </button>
       </div>
 
@@ -1429,7 +1402,18 @@
             id="hostGoogleEmailInput"
             type="email"
             required
-            placeholder="yourname@gmail.com"
+            placeholder="gethminj@gmail.com"
+            class="w-full rounded-xl bg-black/60 border border-white/20 focus:border-purple-400 focus:outline-none px-3.5 py-2.5 text-sm text-white"
+          />
+        </div>
+
+        <div>
+          <label for="hostPasswordInput" class="block text-xs text-purple-200/80 mb-1">Host Password *</label>
+          <input
+            id="hostPasswordInput"
+            type="password"
+            required
+            placeholder="Enter Host password"
             class="w-full rounded-xl bg-black/60 border border-white/20 focus:border-purple-400 focus:outline-none px-3.5 py-2.5 text-sm text-white"
           />
         </div>
@@ -1470,6 +1454,7 @@
     (function () {
       'use strict';
 
+      // Core built-in tool profiles for Search Tools and tile clicks
       const TOOLS_DATA = {
         timerres: {
           category: 'Zero Delay • System Timer',
@@ -1560,26 +1545,19 @@
       const SCRIPTS_DATA = {
         inputReg: {
           filename: 'raptor-input-response.reg',
-          content: `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Control Panel\\Mouse]\n"MouseSpeed"="0"\n"MouseThreshold1"="0"\n"MouseThreshold2"="0"\n\n[HKEY_CURRENT_USER\\Control Panel\\Keyboard]\n"KeyboardDelay"="0"\n"KeyboardSpeed"="31"\n`
+          content: 'Windows Registry Editor Version 5.00\r\n\r\n[HKEY_CURRENT_USER\\Control Panel\\Mouse]\r\n"MouseSpeed"="0"\r\n"MouseThreshold1"="0"\r\n"MouseThreshold2"="0"\r\n\r\n[HKEY_CURRENT_USER\\Control Panel\\Keyboard]\r\n"KeyboardDelay"="0"\r\n"KeyboardSpeed"="31"\r\n'
         },
         netBat: {
           filename: 'raptor-network-flush.bat',
-          content: `@echo off\necho Flushing DNS and network caches...\nipconfig /flushdns\narp -d *\nnbtstat -R\nnetsh interface ip show interface\necho Done.\npause\n`
+          content: '@echo off\r\necho Flushing DNS and network caches...\r\nipconfig /flushdns\r\narp -d *\r\nnbtstat -R\r\nnetsh interface ip show interface\r\necho Done.\r\npause\r\n'
         },
         raptorMenuBat: {
           filename: 'raptor-pregame-clean.bat',
-          content: `@echo off\necho Cleaning temporary user cache files...\ndel /q /f /s "%temp%\\*" >nul 2>&1\npowercfg /getactivescheme\necho Ready for session.\npause\n`
+          content: '@echo off\r\necho Cleaning temporary user cache files...\r\ndel /q /f /s "%temp%\\*" >nul 2>&1\r\npowercfg /getactivescheme\r\necho Ready for session.\r\npause\r\n'
         }
       };
 
-      const ANDROID_SCRIPT = `#!/system/bin/sh
-# RAPTOR OPTIMIZE — Android Performance Preset (ADB / Shell)
-settings put global window_animation_scale 0.5
-settings put global transition_animation_scale 0.5
-settings put global animator_duration_scale 0.5
-cmd activity idle-maintenance
-echo "Android Optimize preset applied."
-`;
+      const ANDROID_SCRIPT = '#!/system/bin/sh\n# RAPTOR OPTIMIZE — Android Performance Preset (ADB / Shell)\nsettings put global window_animation_scale 0.5\nsettings put global transition_animation_scale 0.5\nsettings put global animator_duration_scale 0.5\ncmd activity idle-maintenance\necho "Android Optimize preset applied."\n';
 
       const androidPreviewEl = document.getElementById('androidScriptPreview');
       if (androidPreviewEl) {
@@ -1588,17 +1566,21 @@ echo "Android Optimize preset applied."
 
       let toastTimer = null;
       function showToast(msg) {
-        const toast = document.getElementById('toast');
-        const toastMsg = document.getElementById('toastMsg');
-        if (!toast || !toastMsg) return;
-        toastMsg.textContent = msg;
-        toast.classList.remove('hidden');
-        toast.classList.add('flex');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toast.classList.add('hidden');
-          toast.classList.remove('flex');
-        }, 2600);
+        try {
+          const toast = document.getElementById('toast');
+          const toastMsg = document.getElementById('toastMsg');
+          if (!toast || !toastMsg) return;
+          toastMsg.textContent = msg;
+          toast.classList.remove('hidden');
+          toast.classList.add('flex');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            toast.classList.add('hidden');
+            toast.classList.remove('flex');
+          }, 2600);
+        } catch (err) {
+          // Safe fallback
+        }
       }
 
       function openModal(el) {
@@ -1638,16 +1620,20 @@ echo "Android Optimize preset applied."
       }
 
       function downloadFile(filename, content, mimeType) {
-        const blob = new Blob([content], { type: mimeType || 'text/plain;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 3000);
-        showToast(`Downloaded ${filename}`);
+        try {
+          const blob = new Blob([content], { type: mimeType || 'text/plain;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 3000);
+          showToast(`Downloaded ${filename}`);
+        } catch (err) {
+          showToast('Download could not be started.');
+        }
       }
 
       function escapeHtml(str) {
@@ -1659,46 +1645,45 @@ echo "Android Optimize preset applied."
           .replace(/'/g, '&#39;');
       }
 
+      function triggerDirectDownload(item) {
+        if (!item) return;
+        if (item.dataUrl) {
+          const a = document.createElement('a');
+          a.href = item.dataUrl;
+          a.download = item.fileName || `${item.name || 'raptor-tool'}.zip`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast(`Downloading ${item.fileName || item.name}...`);
+          return;
+        }
+        if (item.downloadUrl) {
+          const a = document.createElement('a');
+          a.href = item.downloadUrl;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          if (!/^https?:\/\//i.test(item.downloadUrl)) {
+            a.download = item.fileName || item.downloadUrl.split('/').pop() || `${item.name || 'raptor-tool'}.rar`;
+          }
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast(`Downloading ${item.name}...`);
+          return;
+        }
+        const safeSlug = (item.name || 'raptor-tool').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'raptor-tool';
+        const presetContent = `@echo off\r\ntitle RAPTOR OPTIMIZE - ${item.name}\r\necho Tool: ${item.name}\r\necho Category: ${item.category || 'Optimize'}\r\necho Description: ${item.desc || ''}\r\necho Tip: ${item.tip || ''}\r\npause\r\n`;
+        downloadFile(`${safeSlug}-preset.bat`, presetContent, 'text/plain;charset=utf-8');
+      }
+
       // Copy WhatsApp Number button
       document.getElementById('copyWhatsappNumBtn')?.addEventListener('click', () => {
         copyText('077 3819 554', 'Copied WhatsApp number: 077 3819 554');
       });
 
-      // Tool Modal & Download Helper
+      // Tool Modal & Search
       const toolModal = document.getElementById('toolModal');
       const modalDownloadToolBtn = document.getElementById('modalDownloadToolBtn');
-
-      function downloadToolPackage(key, info) {
-        if (!info) return;
-        if (info.dataUrl) {
-          const a = document.createElement('a');
-          a.href = info.dataUrl;
-          a.download = info.fileName || `${info.name}.zip`;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          showToast(`Downloading ${info.fileName || info.name}...`);
-          return;
-        }
-        if (info.downloadUrl) {
-          const a = document.createElement('a');
-          a.href = info.downloadUrl;
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-          if (!/^https?:\/\//i.test(info.downloadUrl)) {
-            a.download = info.fileName || info.downloadUrl.split('/').pop() || `${info.name}.rar`;
-          }
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          showToast(`Opening download for ${info.name}...`);
-          return;
-        }
-
-        const safeSlug = info.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'raptor-tool';
-        const presetContent = `@echo off\r\ntitle RAPTOR OPTIMIZE - ${info.name}\r\necho ==========================================\r\necho  RAPTOR OPTIMIZE TOOL PRESET\r\necho  Tool: ${info.name}\r\necho  Category: ${info.category}\r\necho ==========================================\r\necho.\r\necho Description: ${info.desc}\r\necho Recommended Tip: ${info.tip}\r\necho.\r\npause\r\n`;
-        downloadFile(`${safeSlug}-preset.bat`, presetContent, 'text/plain;charset=utf-8');
-      }
 
       function openToolModalByKey(key) {
         const info = TOOLS_DATA[key];
@@ -1710,7 +1695,7 @@ echo "Android Optimize preset applied."
         if (modalDownloadToolBtn) {
           modalDownloadToolBtn.onclick = (e) => {
             e.preventDefault();
-            downloadToolPackage(key, info);
+            triggerDirectDownload(info);
           };
         }
         openModal(toolModal);
@@ -1726,7 +1711,6 @@ echo "Android Optimize preset applied."
         if (e.target === toolModal) closeModal(toolModal);
       });
 
-      // Search Tools Logic
       const searchInput = document.getElementById('toolSearchInput');
       const searchPanel = document.getElementById('searchResultsPanel');
       const searchGrid = document.getElementById('searchResultsGrid');
@@ -1768,7 +1752,7 @@ echo "Android Optimize preset applied."
             if (modalDownloadToolBtn) {
               modalDownloadToolBtn.onclick = (e) => {
                 e.preventDefault();
-                downloadToolPackage('custom', customInfo);
+                triggerDirectDownload(customInfo);
               };
             }
             openModal(toolModal);
@@ -1777,7 +1761,7 @@ echo "Android Optimize preset applied."
         }
 
         customSearchedBtn.classList.add('hidden');
-        searchStatusText.textContent = `Found ${matches.length} tool${matches.length > 1 ? 's' : ''} for "${searchInput.value.trim()}" — click to inspect or download`;
+        searchStatusText.textContent = `Found ${matches.length} tool${matches.length > 1 ? 's' : ''} for "${searchInput.value.trim()}" — click or download directly`;
 
         matches.forEach(([key, item]) => {
           const card = document.createElement('div');
@@ -1801,7 +1785,7 @@ echo "Android Optimize preset applied."
           });
           card.querySelector('[data-search-dl]')?.addEventListener('click', (e) => {
             e.stopPropagation();
-            downloadToolPackage(key, item);
+            triggerDirectDownload(item);
           });
           searchGrid.appendChild(card);
         });
@@ -1985,7 +1969,6 @@ echo "Android Optimize preset applied."
         if (latestReceiptText) copyText(latestReceiptText, 'Copied order summary');
       });
 
-      // Auto-unlock if PayHere / Stripe redirects back with ?payment=success
       (function checkCardGatewayReturn() {
         try {
           const params = new URLSearchParams(window.location.search);
@@ -2051,300 +2034,15 @@ echo "Android Optimize preset applied."
       checks.forEach((c) => c.addEventListener('change', updateChecklist));
       updateChecklist();
 
-      // Free Optimizations Tab & Tool Manager
-      const FREE_TOOLS_STORAGE_KEY = 'raptor_free_optimizations_v1';
-      const freeOptimizationsModal = document.getElementById('freeOptimizationsModal');
-      const DEFAULT_FREE_TOOLS = [
-        {
-          id: 'free-islc',
-          name: 'ISLC (Standby List Cleaner)',
-          category: 'Free Optimizations • Memory & Stutter',
-          desc: 'Monitors and clears Windows standby memory list to reduce micro-stutter in long sessions.',
-          tip: 'Set desired free memory around half of your total RAM and test smoothly.'
-        },
-        {
-          id: 'free-dnscheck',
-          name: 'DNS & Cache Flush Preset',
-          category: 'Free Optimizations • Network',
-          desc: 'Quick free network refresh to clear stale DNS entries and stabilize routing lookups.',
-          tip: 'Run before launching online matches or switching Wi-Fi/hotspot networks.'
-        }
-      ];
-
-      function loadFreeTools() {
-        try {
-          const raw = localStorage.getItem(FREE_TOOLS_STORAGE_KEY);
-          if (!raw) return [...DEFAULT_FREE_TOOLS];
-          const parsed = JSON.parse(raw);
-          return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_FREE_TOOLS];
-        } catch (err) {
-          return [...DEFAULT_FREE_TOOLS];
-        }
-      }
-
-      function saveFreeTools(list) {
-        try {
-          localStorage.setItem(FREE_TOOLS_STORAGE_KEY, JSON.stringify(list));
-        } catch (err) {
-          // Ignore storage errors
-        }
-      }
-
-      let freeToolsList = loadFreeTools();
-
-      function syncFreeToolsToSearchData() {
-        Object.keys(TOOLS_DATA).forEach((k) => {
-          if (k.startsWith('free_')) delete TOOLS_DATA[k];
-        });
-        freeToolsList.forEach((item) => {
-          TOOLS_DATA['free_' + item.id] = {
-            category: item.category || 'Free Optimizations',
-            name: item.name,
-            desc: item.desc || 'Free custom optimization tool added by user.',
-            tip: item.tip || 'Test in a practice lobby first and keep a backup.'
-          };
-        });
-      }
-
-      function renderFreeToolsList() {
-        const grid = document.getElementById('freeToolsListGrid');
-        const badge = document.getElementById('freeToolsCountBadge');
-
-        syncFreeToolsToSearchData();
-        if (badge) badge.textContent = `${freeToolsList.length} tools`;
-
-        if (!grid) return;
-        grid.innerHTML = '';
-
-        if (!freeToolsList.length) {
-          grid.innerHTML = `
-            <div class="sm:col-span-2 lg:col-span-3 rounded-2xl bg-black/40 border border-white/15 p-5 text-center text-xs sm:text-sm text-purple-200/75">
-              No free optimization tools added yet. Use the form above to add your first tool.
-            </div>
-          `;
-          return;
-        }
-
-        freeToolsList.forEach((tool) => {
-          const card = document.createElement('div');
-          card.className = 'tool-card rounded-2xl p-4 flex flex-col justify-between';
-          card.innerHTML = `
-            <div>
-              <div class="text-[11px] font-semibold uppercase tracking-wider text-purple-300">${escapeHtml(tool.category || 'Free Optimizations')}</div>
-              <div class="font-display font-bold text-base text-white mt-0.5">${escapeHtml(tool.name)}</div>
-              <p class="text-xs text-purple-100/80 mt-1.5 leading-relaxed">${escapeHtml(tool.desc || 'Free optimization tool.')}</p>
-            </div>
-            <div class="mt-4 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
-              <button type="button" data-open-free-tool="free_${escapeHtml(tool.id)}" class="text-xs font-semibold text-purple-300 hover:text-white cursor-pointer">
-                Details →
-              </button>
-              <button type="button" data-delete-free-tool="${escapeHtml(tool.id)}" class="text-xs text-rose-300 hover:text-rose-200 cursor-pointer">
-                Remove
-              </button>
-            </div>
-          `;
-          grid.appendChild(card);
-        });
-
-        grid.querySelectorAll('[data-open-free-tool]').forEach((btn) => {
-          btn.addEventListener('click', () => openToolModalByKey(btn.getAttribute('data-open-free-tool')));
-        });
-        grid.querySelectorAll('[data-delete-free-tool]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const targetId = btn.getAttribute('data-delete-free-tool');
-            freeToolsList = freeToolsList.filter((t) => t.id !== targetId);
-            saveFreeTools(freeToolsList);
-            renderFreeToolsList();
-            showToast('Removed optimize tool');
-          });
-        });
-      }
-
-      function buildFreeOptimizationsStandaloneHtml() {
-        const itemsHtml = freeToolsList.map((t) => `
-          <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);border-radius:16px;padding:16px;">
-            <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:#d8b4fe;font-weight:700;">${escapeHtml(t.category || 'Free Optimizations')}</div>
-            <div style="font-size:18px;font-weight:800;margin-top:4px;">${escapeHtml(t.name)}</div>
-            <p style="font-size:13px;color:#f3e8ff;opacity:0.85;margin-top:8px;">${escapeHtml(t.desc || '')}</p>
-            <div style="font-size:12px;color:#e9d5ff;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.12);">Tip: ${escapeHtml(t.tip || '')}</div>
-          </div>
-        `).join('');
-
-        return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RAPTOR OPTIMIZE — Free Optimizations</title>
-  <style>
-    body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #07040e; color: #fff; padding: 28px; }
-    .wrap { max-width: 960px; margin: 0 auto; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 20px; }
-    h1 { margin: 0; font-size: 28px; }
-    p.sub { color: #d8b4fe; opacity: 0.85; margin-top: 6px; font-size: 14px; }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <h1>RAPTOR OPTIMIZE — Free Optimizations</h1>
-    <p class="sub">Your saved free optimization tools list. Contact WhatsApp: 077 3819 554</p>
-    <div class="grid">${itemsHtml}</div>
-  </div>
-</body>
-</html>`;
-      }
-
-      function openFreeOptimizationsTab() {
-        renderFreeToolsList();
-        openModal(freeOptimizationsModal);
-        try {
-          const standaloneHtml = buildFreeOptimizationsStandaloneHtml();
-          const blob = new Blob([standaloneHtml], { type: 'text/html;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          window.open(url, '_blank', 'noopener,noreferrer');
-          setTimeout(() => URL.revokeObjectURL(url), 5000);
-        } catch (err) {
-          // Modal remains open even if popup is blocked
-        }
-      }
-
-      ['navFreeOptimizationsBtn', 'topFreeOptimizationsBtn', 'heroFreeOptimizationsBtn'].forEach((id) => {
-        document.getElementById(id)?.addEventListener('click', openFreeOptimizationsTab);
-      });
-
-      document.getElementById('openFreeOptDedicatedTabBtn')?.addEventListener('click', () => {
-        try {
-          const standaloneHtml = buildFreeOptimizationsStandaloneHtml();
-          const blob = new Blob([standaloneHtml], { type: 'text/html;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const win = window.open(url, '_blank', 'noopener,noreferrer');
-          if (!win) showToast('Popup blocked — allow popups to open a new tab.');
-          setTimeout(() => URL.revokeObjectURL(url), 5000);
-        } catch (err) {
-          showToast('Unable to open new tab.');
-        }
-      });
-
-      document.getElementById('closeFreeOptModalBtn')?.addEventListener('click', () => closeModal(freeOptimizationsModal));
-      freeOptimizationsModal?.addEventListener('click', (e) => {
-        if (e.target === freeOptimizationsModal) closeModal(freeOptimizationsModal);
-      });
-
-      // Free Optimize Pack v1.0 (.RAR) Link Config
-      const RAR_LINK_STORAGE_KEY = 'raptor_free_pack_v1_rar_url';
-      const rarLinkInput = document.getElementById('freePackV1UrlInput');
-      const rarDownloadAnchor = document.getElementById('freePackV1DownloadLink');
-      const saveRarLinkBtn = document.getElementById('saveFreePackV1UrlBtn');
-
-      function loadRarPackUrl() {
-        try {
-          const savedUrl = (localStorage.getItem(RAR_LINK_STORAGE_KEY) || '').trim();
-          const finalUrl = savedUrl || 'Raptor-Optimize-Pack-v1.0.rar';
-          if (rarLinkInput && savedUrl) rarLinkInput.value = savedUrl;
-          if (rarDownloadAnchor) rarDownloadAnchor.setAttribute('href', finalUrl);
-        } catch (err) {
-          if (rarDownloadAnchor) rarDownloadAnchor.setAttribute('href', 'Raptor-Optimize-Pack-v1.0.rar');
-        }
-      }
-
-      saveRarLinkBtn?.addEventListener('click', () => {
-        const val = (rarLinkInput?.value || '').trim();
-        const targetHref = val || 'Raptor-Optimize-Pack-v1.0.rar';
-        try {
-          if (val) {
-            localStorage.setItem(RAR_LINK_STORAGE_KEY, val);
-          } else {
-            localStorage.removeItem(RAR_LINK_STORAGE_KEY);
-          }
-        } catch (err) {
-          // Ignore storage errors
-        }
-        if (rarDownloadAnchor) rarDownloadAnchor.setAttribute('href', targetHref);
-        showToast('Saved Free Optimize Pack v1.0 (.RAR) download link!');
-      });
-
-      loadRarPackUrl();
-
-      document.getElementById('addFreeToolForm')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const nameEl = document.getElementById('freeToolNameInput');
-        const catEl = document.getElementById('freeToolCategoryInput');
-        const tipEl = document.getElementById('freeToolTipInput');
-        const descEl = document.getElementById('freeToolDescInput');
-
-        const name = (nameEl?.value || '').trim();
-        if (!name) return;
-
-        const category = (catEl?.value || '').trim() || 'Free Optimizations';
-        const tip = (tipEl?.value || '').trim() || 'Test in a practice lobby first and keep a backup.';
-        const desc = (descEl?.value || '').trim() || `Free optimization tool: ${name}.`;
-
-        freeToolsList.unshift({
-          id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6),
-          name,
-          category,
-          tip,
-          desc
-        });
-        saveFreeTools(freeToolsList);
-        renderFreeToolsList();
-        e.target.reset();
-        showToast(`Added "${name}" to Free Optimizations!`);
-      });
-
-      renderFreeToolsList();
-
-      // Host Google Login & Host-Only Optimize Files Vault
+      // Host & Free Optimizations State
       const HOST_SESSION_KEY = 'raptor_host_google_session_v1';
       const HOST_FILES_KEY = 'raptor_host_optimize_files_v1';
-      const HOST_ALLOWED_EMAIL_KEY = 'raptor_host_allowed_google_email_v1';
-
-      const hostLoginModal = document.getElementById('hostLoginModal');
-      const hostAuthBtn = document.getElementById('hostAuthBtn');
-      const hostAuthLabel = document.getElementById('hostAuthLabel');
-      const hostAuthStatusDot = document.getElementById('hostAuthStatusDot');
-      const hostSessionBadge = document.getElementById('hostSessionBadge');
-      const hostVaultSubtitle = document.getElementById('hostVaultSubtitle');
-      const hostVaultLockedBox = document.getElementById('hostVaultLockedBox');
-      const hostAddFileForm = document.getElementById('hostAddFileForm');
-      const hostPaidPackConfigForm = document.getElementById('hostPaidPackConfigForm');
-      const hostCloudSyncBox = document.getElementById('hostCloudSyncBox');
-      const hostFilesGrid = document.getElementById('hostFilesGrid');
-      const lockedHostEmailDisplay = document.getElementById('lockedHostEmailDisplay');
+      const FREE_TOOLS_STORAGE_KEY = 'raptor_free_optimizations_v2';
+      const LOCKED_HOST_EMAIL = 'gethminj@gmail.com';
+      const LOCKED_HOST_PASS = '@Janidhu7790';
 
       function normalizeEmail(email) {
         return String(email || '').trim().toLowerCase();
-      }
-
-      function loadAllowedHostEmail() {
-        try {
-          return normalizeEmail(localStorage.getItem(HOST_ALLOWED_EMAIL_KEY) || '');
-        } catch (err) {
-          return '';
-        }
-      }
-
-      function saveAllowedHostEmail(email) {
-        try {
-          const clean = normalizeEmail(email);
-          if (clean) {
-            localStorage.setItem(HOST_ALLOWED_EMAIL_KEY, clean);
-          } else {
-            localStorage.removeItem(HOST_ALLOWED_EMAIL_KEY);
-          }
-        } catch (err) {
-          // Ignore storage errors
-        }
-      }
-
-      function refreshHostLockBanner() {
-        const lockedEmail = loadAllowedHostEmail();
-        if (!lockedHostEmailDisplay) return;
-        if (lockedEmail) {
-          lockedHostEmailDisplay.innerHTML = `Authorized Host Gmail: <strong class="text-emerald-300">${escapeHtml(lockedEmail)}</strong> — other Google accounts are blocked.`;
-        } else {
-          lockedHostEmailDisplay.textContent = 'No Gmail locked yet: the Google account you sign in with will be locked as the only Host account.';
-        }
       }
 
       function loadHostSession() {
@@ -2352,9 +2050,8 @@ echo "Android Optimize preset applied."
           const raw = localStorage.getItem(HOST_SESSION_KEY);
           if (!raw) return null;
           const parsed = JSON.parse(raw);
-          const locked = loadAllowedHostEmail();
-          if (!parsed || !parsed.email) return null;
-          if (locked && normalizeEmail(parsed.email) !== locked) return null;
+          if (!parsed || !parsed.email || !parsed.verified) return null;
+          if (normalizeEmail(parsed.email) !== LOCKED_HOST_EMAIL) return null;
           return parsed;
         } catch (err) {
           return null;
@@ -2392,12 +2089,43 @@ echo "Android Optimize preset applied."
         }
       }
 
+      function loadFreeTools() {
+        try {
+          const raw = localStorage.getItem(FREE_TOOLS_STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveFreeTools(list) {
+        try {
+          localStorage.setItem(FREE_TOOLS_STORAGE_KEY, JSON.stringify(list));
+        } catch (err) {
+          // Ignore storage errors
+        }
+      }
+
       let currentHostSession = loadHostSession();
       let hostFilesList = loadHostFiles();
+      let freeToolsList = loadFreeTools();
 
-      function syncHostFilesToSearch() {
+      function syncDynamicToolsToSearch() {
         Object.keys(TOOLS_DATA).forEach((k) => {
-          if (k.startsWith('hostfile_')) delete TOOLS_DATA[k];
+          if (k.startsWith('free_') || k.startsWith('hostfile_')) delete TOOLS_DATA[k];
+        });
+        freeToolsList.forEach((item) => {
+          TOOLS_DATA['free_' + item.id] = {
+            category: item.category || 'Free Optimizations',
+            name: item.name,
+            desc: item.desc || 'Free custom optimization tool added by host.',
+            tip: item.tip || 'Test in a practice lobby first and keep a backup.',
+            fileName: item.fileName || '',
+            downloadUrl: item.downloadUrl || '',
+            dataUrl: item.dataUrl || ''
+          };
         });
         hostFilesList.forEach((f) => {
           TOOLS_DATA['hostfile_' + f.id] = {
@@ -2412,103 +2140,302 @@ echo "Android Optimize preset applied."
         });
       }
 
-      function renderHostUI() {
+      function renderFreeToolsList() {
+        const grid = document.getElementById('freeToolsListGrid');
+        const badge = document.getElementById('freeToolsCountBadge');
+        const addForm = document.getElementById('addFreeToolForm');
+        const freeSub = document.getElementById('freeOptimizationsSubtitle');
         const isHost = Boolean(currentHostSession && currentHostSession.email);
 
-        if (hostAuthLabel) {
-          hostAuthLabel.textContent = isHost ? (currentHostSession.name || 'Host Active') : 'Host Login';
+        syncDynamicToolsToSearch();
+        if (addForm) addForm.classList.toggle('hidden', !isHost);
+        if (freeSub) {
+          freeSub.textContent = isHost
+            ? 'Host mode active: add or remove free optimization tools — they appear in Search Tools and download directly.'
+            : 'Download uploaded free optimization tools directly.';
         }
+        if (badge) badge.textContent = `${freeToolsList.length} ${freeToolsList.length === 1 ? 'item' : 'items'}`;
+        if (!grid) return;
+
+        grid.innerHTML = '';
+        if (!freeToolsList.length) {
+          grid.innerHTML = `
+            <div class="sm:col-span-2 lg:col-span-3 rounded-2xl bg-black/40 border border-white/15 p-5 text-center text-xs sm:text-sm text-purple-200/75">
+              ${isHost ? 'No free optimizations uploaded yet. Add your free optimization files or links above.' : 'No free optimizations available right now.'}
+            </div>
+          `;
+          return;
+        }
+
+        freeToolsList.forEach((tool) => {
+          const card = document.createElement('div');
+          card.className = 'tool-card rounded-2xl p-4 flex flex-col justify-between';
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-purple-300">${escapeHtml(tool.category || 'Free Optimizations')}</span>
+                <span class="text-[10px] text-purple-200/70 truncate max-w-[120px]">${escapeHtml(tool.fileName || (tool.downloadUrl ? 'Link' : 'Preset'))}</span>
+              </div>
+              <div class="font-display font-bold text-base text-white mt-0.5">${escapeHtml(tool.name)}</div>
+              <p class="text-xs text-purple-100/80 mt-1.5 leading-relaxed">${escapeHtml(tool.desc || 'Free optimization pack.')}</p>
+            </div>
+            <div class="mt-4 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
+              <button type="button" data-dl-free-tool="${escapeHtml(tool.id)}" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-purple-500 to-fuchsia-500 hover:from-purple-400 hover:to-fuchsia-400 text-white text-xs font-display font-bold border border-white/25 cursor-pointer">
+                Download ↓
+              </button>
+              ${
+                isHost
+                  ? `<button type="button" data-delete-free-tool="${escapeHtml(tool.id)}" class="text-xs text-rose-300 hover:text-rose-200 cursor-pointer">Remove</button>`
+                  : `<span class="text-[11px] text-purple-200/60">Free Tool</span>`
+              }
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        grid.querySelectorAll('[data-dl-free-tool]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-dl-free-tool');
+            const found = freeToolsList.find((t) => t.id === targetId);
+            if (found) triggerDirectDownload(found);
+          });
+        });
+
+        grid.querySelectorAll('[data-delete-free-tool]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (!currentHostSession) {
+              showToast('Host login required to remove tools.');
+              return;
+            }
+            const targetId = btn.getAttribute('data-delete-free-tool');
+            freeToolsList = freeToolsList.filter((t) => t.id !== targetId);
+            saveFreeTools(freeToolsList);
+            renderFreeToolsList();
+            showToast('Removed free optimization');
+          });
+        });
+      }
+
+      // Free Optimizations Modal
+      const freeOptimizationsModal = document.getElementById('freeOptimizationsModal');
+      function openFreeOptimizationsTab() {
+        renderFreeToolsList();
+        openModal(freeOptimizationsModal);
+      }
+
+      ['navFreeOptimizationsBtn', 'topFreeOptimizationsBtn', 'heroFreeOptimizationsBtn'].forEach((id) => {
+        document.getElementById(id)?.addEventListener('click', openFreeOptimizationsTab);
+      });
+
+      document.getElementById('openFreeOptDedicatedTabBtn')?.addEventListener('click', () => {
+        try {
+          const itemsHtml = freeToolsList.length
+            ? freeToolsList.map((t) => `
+              <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);border-radius:16px;padding:16px;">
+                <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:#d8b4fe;font-weight:700;">${escapeHtml(t.category || 'Free Optimizations')}</div>
+                <div style="font-size:18px;font-weight:800;margin-top:4px;">${escapeHtml(t.name)}</div>
+                <p style="font-size:13px;color:#f3e8ff;opacity:0.85;margin-top:8px;">${escapeHtml(t.desc || '')}</p>
+                ${(t.downloadUrl || t.dataUrl) ? `<div style="margin-top:12px;"><a href="${escapeHtml(t.dataUrl || t.downloadUrl)}" ${t.dataUrl ? `download="${escapeHtml(t.fileName || t.name)}"` : 'target="_blank" rel="noopener noreferrer"'} style="display:inline-block;padding:8px 14px;border-radius:10px;background:#a855f7;color:#fff;text-decoration:none;font-size:12px;font-weight:700;">Download</a></div>` : ''}
+              </div>
+            `).join('')
+            : `<p style="color:#e9d5ff;opacity:0.8;">No free optimizations uploaded yet.</p>`;
+
+          const htmlDoc = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>RAPTOR OPTIMIZE — Free Optimizations</title><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#07040e;color:#fff;padding:28px}.wrap{max-width:960px;margin:0 auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:20px}</style></head><body><div class="wrap"><h1>RAPTOR OPTIMIZE — Free Optimizations</h1><div class="grid">${itemsHtml}</div></div></body></html>`;
+          const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const win = window.open(url, '_blank', 'noopener,noreferrer');
+          if (!win) showToast('Popup blocked — allow popups to open a new tab.');
+          setTimeout(() => URL.revokeObjectURL(url), 5000);
+        } catch (err) {
+          showToast('Unable to open new tab.');
+        }
+      });
+
+      document.getElementById('closeFreeOptModalBtn')?.addEventListener('click', () => closeModal(freeOptimizationsModal));
+      freeOptimizationsModal?.addEventListener('click', (e) => {
+        if (e.target === freeOptimizationsModal) closeModal(freeOptimizationsModal);
+      });
+
+      document.getElementById('addFreeToolForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!currentHostSession) {
+          showToast('Host login required to add free optimizations.');
+          openModal(hostLoginModal);
+          return;
+        }
+        const name = (document.getElementById('freeToolNameInput')?.value || '').trim();
+        if (!name) return;
+        const category = (document.getElementById('freeToolCategoryInput')?.value || '').trim() || 'Free Optimizations';
+        const fileEl = document.getElementById('freeToolFileInput');
+        const downloadUrl = (document.getElementById('freeToolUrlInput')?.value || '').trim();
+        const desc = (document.getElementById('freeToolDescInput')?.value || '').trim() || `Free optimization: ${name}.`;
+        const tip = (document.getElementById('freeToolTipInput')?.value || '').trim() || 'Test in a practice lobby first and keep a backup.';
+        const selectedFile = fileEl?.files?.[0] || null;
+
+        const saveEntry = (dataUrl) => {
+          freeToolsList.unshift({
+            id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6),
+            name,
+            category,
+            fileName: selectedFile ? selectedFile.name : (downloadUrl ? downloadUrl.split('/').pop() : ''),
+            downloadUrl,
+            dataUrl: dataUrl || '',
+            desc,
+            tip
+          });
+          saveFreeTools(freeToolsList);
+          renderFreeToolsList();
+          e.target.reset();
+          showToast(`Added "${name}" to Free Optimizations!`);
+        };
+
+        if (selectedFile && selectedFile.size <= 2500000) {
+          const reader = new FileReader();
+          reader.onload = () => saveEntry(typeof reader.result === 'string' ? reader.result : '');
+          reader.onerror = () => saveEntry('');
+          reader.readAsDataURL(selectedFile);
+        } else {
+          if (selectedFile && selectedFile.size > 2500000 && !downloadUrl) {
+            showToast('File > 2.5 MB saved by name; add a direct link too for instant download.');
+          }
+          saveEntry('');
+        }
+      });
+
+      // Host UI & Vault
+      const hostLoginModal = document.getElementById('hostLoginModal');
+      const hostAuthBtn = document.getElementById('hostAuthBtn');
+      const hostAuthLabel = document.getElementById('hostAuthLabel');
+      const hostAuthStatusDot = document.getElementById('hostAuthStatusDot');
+      const hostSessionBadge = document.getElementById('hostSessionBadge');
+      const hostVaultSubtitle = document.getElementById('hostVaultSubtitle');
+      const hostVaultLockedBox = document.getElementById('hostVaultLockedBox');
+      const hostAddFileForm = document.getElementById('hostAddFileForm');
+      const hostPaidPackConfigForm = document.getElementById('hostPaidPackConfigForm');
+      const hostCloudSyncBox = document.getElementById('hostCloudSyncBox');
+      const hostFilesGrid = document.getElementById('hostFilesGrid');
+      const lockedHostEmailDisplay = document.getElementById('lockedHostEmailDisplay');
+
+      function refreshHostLockBanner() {
+        if (!lockedHostEmailDisplay) return;
+        lockedHostEmailDisplay.innerHTML = `Authorized Host Gmail: <strong class="text-emerald-300">${escapeHtml(LOCKED_HOST_EMAIL)}</strong> — only your Gmail &amp; password can unlock Host access.`;
+      }
+
+      function renderHostUI() {
+        const isHost = Boolean(currentHostSession && currentHostSession.email);
+        renderFreeToolsList();
+        syncDynamicToolsToSearch();
+
+        if (hostAuthLabel) hostAuthLabel.textContent = isHost ? (currentHostSession.name || 'Host Active') : 'Host Login';
         if (hostAuthStatusDot) {
           hostAuthStatusDot.className = isHost
-            ? 'w-2 h-2 rounded-full bg-emerald-400'
-            : 'w-2 h-2 rounded-full bg-purple-400';
+            ? 'w-2 h-2 rounded-full bg-emerald-400 shrink-0'
+            : 'w-2 h-2 rounded-full bg-purple-400 shrink-0';
         }
         if (hostSessionBadge) {
           hostSessionBadge.innerHTML = isHost
-            ? `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>Host: ${escapeHtml(currentHostSession.email)}</span>`
+            ? `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>Signed in as <strong>${escapeHtml(currentHostSession.email)}</strong></span>`
             : `<span class="w-2 h-2 rounded-full bg-amber-300"></span><span>Visitor Mode (Read-Only)</span>`;
         }
         if (hostVaultSubtitle) {
           hostVaultSubtitle.textContent = isHost
-            ? `Signed in as ${currentHostSession.email}. You can add, download, or remove optimize files anytime.`
+            ? 'Host unlocked: add or remove optimization files (.RAR, .ZIP, .BAT, .REG, or links), configure Paid Pack settings, and sync with Cloud.'
             : 'Sign in with your Google host account to add, attach, and manage optimization files (.RAR, .ZIP, .BAT, .REG, or links).';
         }
 
-        if (hostVaultLockedBox) {
-          hostVaultLockedBox.classList.toggle('hidden', isHost);
-        }
-        if (hostAddFileForm) {
-          hostAddFileForm.classList.toggle('hidden', !isHost);
-        }
-        if (hostPaidPackConfigForm) {
-          hostPaidPackConfigForm.classList.toggle('hidden', !isHost);
-          if (isHost) {
-            const waIn = document.getElementById('hostWhatsappInput');
-            const cardIn = document.getElementById('hostCardGatewayUrlInput');
-            const payIn = document.getElementById('hostPaymentDetailsInput');
-            const pcIn = document.getElementById('hostPcPackLinkInput');
-            const andIn = document.getElementById('hostAndroidPackLinkInput');
-            if (waIn) waIn.value = paidPackConfig.whatsapp || '94773819554';
-            if (cardIn) cardIn.value = paidPackConfig.cardGatewayUrl || '';
-            if (payIn) payIn.value = paidPackConfig.paymentDetails || '';
-            if (pcIn) pcIn.value = paidPackConfig.pcPackLink || '';
-            if (andIn) andIn.value = paidPackConfig.androidPackLink || '';
-          }
-        }
-        if (hostCloudSyncBox) {
-          hostCloudSyncBox.classList.toggle('hidden', !isHost);
+        hostVaultLockedBox?.classList.toggle('hidden', isHost);
+        hostAddFileForm?.classList.toggle('hidden', !isHost);
+        hostPaidPackConfigForm?.classList.toggle('hidden', !isHost);
+        hostCloudSyncBox?.classList.toggle('hidden', !isHost);
+
+        if (isHost) {
+          const waInput = document.getElementById('hostWhatsappInput');
+          const cardInput = document.getElementById('hostCardGatewayUrlInput');
+          const payDetailsInput = document.getElementById('hostPaymentDetailsInput');
+          const pcLinkInput = document.getElementById('hostPcPackLinkInput');
+          const androidLinkInput = document.getElementById('hostAndroidPackLinkInput');
+          if (waInput) waInput.value = paidPackConfig.whatsapp || '94773819554';
+          if (cardInput) cardInput.value = paidPackConfig.cardGatewayUrl || '';
+          if (payDetailsInput) payDetailsInput.value = paidPackConfig.paymentDetails || '';
+          if (pcLinkInput) pcLinkInput.value = paidPackConfig.pcPackLink || '';
+          if (androidLinkInput) androidLinkInput.value = paidPackConfig.androidPackLink || '';
         }
 
-        hostFilesList.forEach((item) => {
+        if (!hostFilesGrid) return;
+        hostFilesGrid.innerHTML = '';
+
+        if (!hostFilesList.length) {
+          hostFilesGrid.innerHTML = `
+            <div class="sm:col-span-2 lg:col-span-3 rounded-2xl bg-black/40 border border-white/15 p-5 text-center text-xs sm:text-sm text-purple-200/75">
+              ${isHost ? 'No optimize files added yet. Use the form above to add your first file or link.' : 'No host optimize files published yet.'}
+            </div>
+          `;
+          return;
+        }
+
+        hostFilesList.forEach((fileItem) => {
           const card = document.createElement('div');
           card.className = 'tool-card rounded-2xl p-4 flex flex-col justify-between';
-
-          const hasDataUrl = Boolean(item.dataUrl);
-          const hasHref = Boolean(item.url);
-          const downloadHref = hasDataUrl ? item.dataUrl : (hasHref ? item.url : '');
-
           card.innerHTML = `
             <div>
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[10px] font-display uppercase tracking-wider text-purple-300">${escapeHtml(item.category || 'Optimize File')}</span>
-                <span class="text-[10px] text-purple-200/70">${escapeHtml(item.fileName || 'Link')}</span>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-purple-300">${escapeHtml(fileItem.category || 'Optimize Pack')}</span>
+                <span class="text-[10px] text-purple-200/70 truncate max-w-[120px]">${escapeHtml(fileItem.fileName || 'Link')}</span>
               </div>
-              <div class="font-display font-bold text-base text-white mt-1">${escapeHtml(item.title)}</div>
-              <p class="text-xs text-purple-100/80 mt-1.5 leading-relaxed">${escapeHtml(item.notes || 'Optimization file pack.')}</p>
+              <div class="font-display font-bold text-base text-white mt-0.5">${escapeHtml(fileItem.title)}</div>
+              <p class="text-xs text-purple-100/80 mt-1.5 leading-relaxed">${escapeHtml(fileItem.notes || 'Host optimization file.')}</p>
             </div>
-            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between gap-2">
-              ${
-                downloadHref
-                  ? `<a href="${escapeHtml(downloadHref)}" ${hasDataUrl ? `download="${escapeHtml(item.fileName || 'optimize-file')}"` : 'target="_blank" rel="noopener noreferrer"'} class="px-3 py-1.5 rounded-xl bg-purple-600/80 hover:bg-purple-500 border border-white/20 text-xs font-semibold text-white">Download / Open</a>`
-                  : `<span class="text-xs text-purple-200/65">${escapeHtml(item.fileName || 'Attached File')}</span>`
-              }
+            <div class="mt-4 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
+              <button type="button" data-dl-host-file="${escapeHtml(fileItem.id)}" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-purple-500 to-fuchsia-500 hover:from-purple-400 hover:to-fuchsia-400 text-white text-xs font-display font-bold border border-white/25 cursor-pointer">
+                Download ↓
+              </button>
               ${
                 isHost
-                  ? `<button type="button" data-delete-host-file="${escapeHtml(item.id)}" class="text-xs text-rose-300 hover:text-rose-200 cursor-pointer">Delete</button>`
-                  : `<span class="text-[11px] text-purple-200/60">Host Managed</span>`
+                  ? `<button type="button" data-del-host-file="${escapeHtml(fileItem.id)}" class="text-xs text-rose-300 hover:text-rose-200 cursor-pointer">Delete</button>`
+                  : `<span class="text-[11px] text-purple-200/60">Host File</span>`
               }
             </div>
           `;
           hostFilesGrid.appendChild(card);
         });
 
-        hostFilesGrid.querySelectorAll('[data-delete-host-file]').forEach((btn) => {
+        hostFilesGrid.querySelectorAll('[data-dl-host-file]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-dl-host-file');
+            const found = hostFilesList.find((f) => f.id === targetId);
+            if (!found) return;
+            triggerDirectDownload({
+              name: found.title,
+              category: found.category,
+              desc: found.notes,
+              tip: found.url || '',
+              fileName: found.fileName || '',
+              downloadUrl: found.url || '',
+              dataUrl: found.dataUrl || ''
+            });
+          });
+        });
+
+        hostFilesGrid.querySelectorAll('[data-del-host-file]').forEach((btn) => {
           btn.addEventListener('click', () => {
             if (!currentHostSession) {
-              showToast('Host Google login required.');
+              showToast('Host login required to delete files.');
               return;
             }
-            const targetId = btn.getAttribute('data-delete-host-file');
+            const targetId = btn.getAttribute('data-del-host-file');
             hostFilesList = hostFilesList.filter((f) => f.id !== targetId);
             saveHostFiles(hostFilesList);
             renderHostUI();
-            showToast('Removed host optimize file');
+            showToast('Deleted optimize file');
           });
         });
       }
 
+      refreshHostLockBanner();
+
       hostAuthBtn?.addEventListener('click', () => {
         if (currentHostSession) {
+          showToast(`Signed in as ${currentHostSession.email}`);
           document.getElementById('host-files-vault')?.scrollIntoView({ behavior: 'smooth' });
         } else {
           openModal(hostLoginModal);
@@ -2521,77 +2448,48 @@ echo "Android Optimize preset applied."
         if (e.target === hostLoginModal) closeModal(hostLoginModal);
       });
 
+      document.getElementById('changeLockedHostEmailBtn')?.addEventListener('click', () => {
+        refreshHostLockBanner();
+        showToast(`Host Gmail is locked to ${LOCKED_HOST_EMAIL}`);
+      });
+
       document.getElementById('googleHostSignInForm')?.addEventListener('submit', (e) => {
         e.preventDefault();
-        const rawEmail = (document.getElementById('hostGoogleEmailInput')?.value || '').trim();
-        const email = normalizeEmail(rawEmail);
-        if (!email) return;
+        const email = normalizeEmail(document.getElementById('hostGoogleEmailInput')?.value || '');
+        const password = String(document.getElementById('hostPasswordInput')?.value || '');
+        const displayName = (document.getElementById('hostDisplayNameInput')?.value || '').trim() || email.split('@')[0];
 
-        let lockedEmail = loadAllowedHostEmail();
-        if (!lockedEmail) {
-          lockedEmail = email;
-          saveAllowedHostEmail(lockedEmail);
-        } else if (email !== lockedEmail) {
-          showToast(`Access denied! Only ${lockedEmail} is allowed as Host.`);
+        if (!email || email !== LOCKED_HOST_EMAIL) {
+          showToast(`Access denied: only ${LOCKED_HOST_EMAIL} can sign in as Host.`);
           return;
         }
-
-        const customName = (document.getElementById('hostDisplayNameInput')?.value || '').trim();
-        const fallbackName = email.split('@')[0] || 'Host';
+        if (password !== LOCKED_HOST_PASS) {
+          showToast('Incorrect Host password.');
+          return;
+        }
 
         currentHostSession = {
           email,
-          name: customName || fallbackName,
-          provider: 'google'
+          name: displayName,
+          verified: true,
+          signedInAt: new Date().toISOString()
         };
         saveHostSession(currentHostSession);
-        refreshHostLockBanner();
-        renderHostUI();
         closeModal(hostLoginModal);
-        showToast(`Signed in with Google as ${currentHostSession.name}!`);
-      });
-
-      document.getElementById('changeLockedHostEmailBtn')?.addEventListener('click', () => {
-        const currentLocked = loadAllowedHostEmail();
-        if (currentLocked && (!currentHostSession || normalizeEmail(currentHostSession.email) !== currentLocked)) {
-          showToast(`Sign in as ${currentLocked} first to change the Host Gmail.`);
-          return;
-        }
-        saveAllowedHostEmail('');
-        currentHostSession = null;
-        saveHostSession(null);
-        refreshHostLockBanner();
+        const passEl = document.getElementById('hostPasswordInput');
+        if (passEl) passEl.value = '';
         renderHostUI();
-        showToast('Host Gmail lock reset. Enter your new Host Gmail to lock it.');
+        showToast(`Signed in as Host (${email})`);
       });
-
-      refreshHostLockBanner();
 
       document.getElementById('hostLogoutBtn')?.addEventListener('click', () => {
         currentHostSession = null;
         saveHostSession(null);
         renderHostUI();
-        showToast('Signed out of Host session');
+        showToast('Signed out from Host account');
       });
 
-      hostPaidPackConfigForm?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        if (!currentHostSession) {
-          showToast('Host Google login required.');
-          return;
-        }
-        paidPackConfig = {
-          whatsapp: (document.getElementById('hostWhatsappInput')?.value || '').trim() || '94773819554',
-          cardGatewayUrl: (document.getElementById('hostCardGatewayUrlInput')?.value || '').trim(),
-          paymentDetails: (document.getElementById('hostPaymentDetailsInput')?.value || '').trim() || 'Contact host on WhatsApp (077 3819 554) for payment details.',
-          pcPackLink: (document.getElementById('hostPcPackLinkInput')?.value || '').trim(),
-          androidPackLink: (document.getElementById('hostAndroidPackLinkInput')?.value || '').trim()
-        };
-        savePaidPackConfig(paidPackConfig);
-        showToast('Saved Paid Pack Card Gateway, WhatsApp & Payment details!');
-      });
-
-      document.getElementById('hostAddFileForm')?.addEventListener('submit', (e) => {
+      hostAddFileForm?.addEventListener('submit', (e) => {
         e.preventDefault();
         if (!currentHostSession) {
           showToast('Please sign in with your Host Google account first.');
@@ -2601,93 +2499,111 @@ echo "Android Optimize preset applied."
 
         const title = (document.getElementById('hostFileTitleInput')?.value || '').trim();
         if (!title) return;
-
-        const category = (document.getElementById('hostFileCategoryInput')?.value || '').trim() || 'Optimize File';
+        const category = (document.getElementById('hostFileCategoryInput')?.value || '').trim() || 'Optimize Pack';
+        const fileEl = document.getElementById('hostFileUploadInput');
         const url = (document.getElementById('hostFileUrlInput')?.value || '').trim();
-        const notes = (document.getElementById('hostFileNotesInput')?.value || '').trim();
-        const selectedFile = document.getElementById('hostFileUploadInput')?.files?.[0] || null;
+        const notes = (document.getElementById('hostFileNotesInput')?.value || '').trim() || `Added by ${currentHostSession.email}`;
+        const selectedFile = fileEl?.files?.[0] || null;
 
-        const finishSave = (dataUrl) => {
-          const entry = {
+        const commitHostFile = (dataUrl) => {
+          hostFilesList.unshift({
             id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6),
             title,
             category,
-            fileName: selectedFile ? selectedFile.name : (url ? url.split('/').pop() : 'External Link'),
+            fileName: selectedFile ? selectedFile.name : (url ? url.split('/').pop() : ''),
             url,
             dataUrl: dataUrl || '',
-            notes
-          };
-          hostFilesList.unshift(entry);
+            notes,
+            addedBy: currentHostSession.email
+          });
           saveHostFiles(hostFilesList);
           renderHostUI();
           e.target.reset();
-          showToast(`Saved "${title}" to Host Optimize Files Vault!`);
+          showToast(`Saved "${title}" to Host Optimize Files Vault`);
         };
 
         if (selectedFile && selectedFile.size <= 2500000) {
           const reader = new FileReader();
-          reader.onload = () => finishSave(typeof reader.result === 'string' ? reader.result : '');
-          reader.onerror = () => finishSave('');
+          reader.onload = () => commitHostFile(typeof reader.result === 'string' ? reader.result : '');
+          reader.onerror = () => commitHostFile('');
           reader.readAsDataURL(selectedFile);
         } else {
           if (selectedFile && selectedFile.size > 2500000 && !url) {
-            showToast('File > 2.5 MB saved by name; add a direct link too if hosting online.');
+            showToast('File > 2.5 MB saved by filename; paste a direct download link too if needed.');
           }
-          finishSave('');
+          commitHostFile('');
         }
       });
 
-      // Free Cloud Sync via Supabase REST API (Free Tier)
-      const CLOUD_CONFIG_KEY = 'raptor_supabase_cloud_cfg_v1';
-      const CLOUD_DOC_ID = 'raptor_main_state';
+      hostPaidPackConfigForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!currentHostSession) {
+          showToast('Host login required.');
+          return;
+        }
+        paidPackConfig = {
+          whatsapp: (document.getElementById('hostWhatsappInput')?.value || '').trim() || '94773819554',
+          cardGatewayUrl: (document.getElementById('hostCardGatewayUrlInput')?.value || '').trim(),
+          paymentDetails: (document.getElementById('hostPaymentDetailsInput')?.value || '').trim(),
+          pcPackLink: (document.getElementById('hostPcPackLinkInput')?.value || '').trim(),
+          androidPackLink: (document.getElementById('hostAndroidPackLinkInput')?.value || '').trim()
+        };
+        savePaidPackConfig(paidPackConfig);
+        showToast('Saved Paid Pack checkout & delivery settings!');
+      });
+
+      // Free Cloud Sync (Supabase REST API)
+      const CLOUD_CONFIG_KEY = 'raptor_supabase_cloud_config_v1';
+      const cloudStatusLabel = document.getElementById('cloudSyncStatusLabel');
 
       function loadCloudConfig() {
         try {
           const raw = localStorage.getItem(CLOUD_CONFIG_KEY);
           if (!raw) return { url: '', anonKey: '' };
-          return JSON.parse(raw);
+          const parsed = JSON.parse(raw);
+          return {
+            url: String(parsed?.url || '').trim().replace(/\/+$/, ''),
+            anonKey: String(parsed?.anonKey || '').trim()
+          };
         } catch (err) {
           return { url: '', anonKey: '' };
         }
       }
 
-      function saveCloudConfig(cfg) {
+      let cloudConfig = loadCloudConfig();
+      const supaUrlInput = document.getElementById('supabaseUrlInput');
+      const supaKeyInput = document.getElementById('supabaseAnonKeyInput');
+      if (supaUrlInput) supaUrlInput.value = cloudConfig.url;
+      if (supaKeyInput) supaKeyInput.value = cloudConfig.anonKey;
+
+      function refreshCloudStatusBadge() {
+        if (!cloudStatusLabel) return;
+        if (cloudConfig.url && cloudConfig.anonKey) {
+          cloudStatusLabel.textContent = 'Supabase Connected';
+          cloudStatusLabel.className = 'text-[11px] font-semibold text-emerald-300';
+        } else {
+          cloudStatusLabel.textContent = 'Local Browser Mode';
+          cloudStatusLabel.className = 'text-[11px] font-semibold text-purple-200/80';
+        }
+      }
+      refreshCloudStatusBadge();
+
+      document.getElementById('saveCloudConfigBtn')?.addEventListener('click', () => {
+        const nextUrl = (supaUrlInput?.value || '').trim().replace(/\/+$/, '');
+        const nextKey = (supaKeyInput?.value || '').trim();
+        cloudConfig = { url: nextUrl, anonKey: nextKey };
         try {
-          localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify(cfg));
+          localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify(cloudConfig));
         } catch (err) {
           // Ignore storage errors
         }
-      }
-
-      let cloudConfig = loadCloudConfig();
-      const sbUrlInput = document.getElementById('supabaseUrlInput');
-      const sbKeyInput = document.getElementById('supabaseAnonKeyInput');
-      const cloudStatusLabel = document.getElementById('cloudSyncStatusLabel');
-
-      function refreshCloudInputs() {
-        if (sbUrlInput) sbUrlInput.value = cloudConfig.url || '';
-        if (sbKeyInput) sbKeyInput.value = cloudConfig.anonKey || '';
-        if (cloudStatusLabel) {
-          cloudStatusLabel.textContent = (cloudConfig.url && cloudConfig.anonKey)
-            ? 'Supabase Connected'
-            : 'Local Browser Mode';
-        }
-      }
-
-      refreshCloudInputs();
-
-      document.getElementById('saveCloudConfigBtn')?.addEventListener('click', () => {
-        const cleanUrl = (sbUrlInput?.value || '').trim().replace(/\/+$/, '');
-        const cleanKey = (sbKeyInput?.value || '').trim();
-        cloudConfig = { url: cleanUrl, anonKey: cleanKey };
-        saveCloudConfig(cloudConfig);
-        refreshCloudInputs();
-        showToast(cleanUrl && cleanKey ? 'Saved Supabase cloud keys!' : 'Cleared cloud keys (local mode).');
+        refreshCloudStatusBadge();
+        showToast(nextUrl && nextKey ? 'Saved Supabase cloud keys!' : 'Cleared cloud keys (Local Browser Mode).');
       });
 
       async function pushStateToCloud() {
         if (!currentHostSession) {
-          showToast('Host Google login required.');
+          showToast('Host login required to push to Cloud.');
           return;
         }
         if (!cloudConfig.url || !cloudConfig.anonKey) {
@@ -2696,21 +2612,11 @@ echo "Android Optimize preset applied."
         }
 
         const payload = {
-          id: CLOUD_DOC_ID,
+          id: 'main',
           data: {
-            hostFiles: hostFilesList.map((f) => ({
-              id: f.id,
-              title: f.title,
-              category: f.category,
-              fileName: f.fileName,
-              url: f.url,
-              notes: f.notes,
-              dataUrl: f.dataUrl && f.dataUrl.length < 400000 ? f.dataUrl : ''
-            })),
-            paidPackConfig,
+            hostFiles: hostFilesList,
             freeTools: freeToolsList,
-            rarUrl: localStorage.getItem(RAR_LINK_STORAGE_KEY) || '',
-            updatedAt: new Date().toISOString()
+            paidPackConfig: paidPackConfig
           }
         };
 
@@ -2726,12 +2632,10 @@ echo "Android Optimize preset applied."
             },
             body: JSON.stringify(payload)
           });
-          if (!res.ok) {
-            throw new Error(`HTTP ${res.status}`);
-          }
-          showToast('Pushed Host files & settings to Cloud!');
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          showToast('Pushed latest data to Supabase Cloud!');
         } catch (err) {
-          showToast('Cloud push failed — check Supabase table "raptor_store" & RLS policy.');
+          showToast('Cloud push failed — check Supabase URL, Key & raptor_store table.');
         }
       }
 
@@ -2742,45 +2646,31 @@ echo "Android Optimize preset applied."
         }
 
         try {
-          const endpoint = `${cloudConfig.url}/rest/v1/raptor_store?id=eq.${encodeURIComponent(CLOUD_DOC_ID)}&select=data`;
+          const endpoint = `${cloudConfig.url}/rest/v1/raptor_store?id=eq.main&select=data`;
           const res = await fetch(endpoint, {
+            method: 'GET',
             headers: {
               'apikey': cloudConfig.anonKey,
               'Authorization': `Bearer ${cloudConfig.anonKey}`
             }
           });
-          if (!res.ok) {
-            throw new Error(`HTTP ${res.status}`);
-          }
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const rows = await res.json();
-          const docData = Array.isArray(rows) && rows[0] ? rows[0].data : null;
-          if (!docData) {
-            if (!silent) showToast('No cloud backup found yet — click Push to Cloud.');
-            return;
-          }
-
-          if (Array.isArray(docData.hostFiles)) {
-            hostFilesList = docData.hostFiles;
-            saveHostFiles(hostFilesList);
-          }
-          if (docData.paidPackConfig && typeof docData.paidPackConfig === 'object') {
-            paidPackConfig = { ...paidPackConfig, ...docData.paidPackConfig };
-            savePaidPackConfig(paidPackConfig);
-          }
-          if (Array.isArray(docData.freeTools) && docData.freeTools.length) {
-            freeToolsList = docData.freeTools;
-            saveFreeTools(freeToolsList);
-          }
-          if (typeof docData.rarUrl === 'string' && docData.rarUrl.trim()) {
-            try {
-              localStorage.setItem(RAR_LINK_STORAGE_KEY, docData.rarUrl.trim());
-            } catch (err) {
-              // Ignore storage errors
+          const remoteData = rows?.[0]?.data;
+          if (remoteData && typeof remoteData === 'object') {
+            if (Array.isArray(remoteData.hostFiles)) {
+              hostFilesList = remoteData.hostFiles;
+              saveHostFiles(hostFilesList);
             }
-            loadRarPackUrl();
+            if (Array.isArray(remoteData.freeTools)) {
+              freeToolsList = remoteData.freeTools;
+              saveFreeTools(freeToolsList);
+            }
+            if (remoteData.paidPackConfig && typeof remoteData.paidPackConfig === 'object') {
+              paidPackConfig = { ...paidPackConfig, ...remoteData.paidPackConfig };
+              savePaidPackConfig(paidPackConfig);
+            }
           }
-
-          renderFreeToolsList();
           renderHostUI();
           if (!silent) showToast('Synced latest data from Cloud!');
         } catch (err) {
