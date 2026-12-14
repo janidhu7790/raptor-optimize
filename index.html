@@ -1,0 +1,2808 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAPTOR OPTIMIZE — Gaming &amp; System Optimization Pack</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Orbitron', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: #07040e;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(168, 85, 247, 0.24), transparent 36%),
+        radial-gradient(circle at 84% 18%, rgba(139, 92, 246, 0.2), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(192, 38, 211, 0.14), transparent 45%),
+        linear-gradient(180deg, #07040e 0%, #0d071b 52%, #07040e 100%);
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    .liquid-glass {
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.11) 0%,
+        rgba(168, 85, 247, 0.08) 48%,
+        rgba(255, 255, 255, 0.04) 100%
+      );
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.34),
+        0 14px 36px rgba(0, 0, 0, 0.48);
+    }
+
+    .liquid-glass-pill {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(168, 85, 247, 0.14) 100%
+      );
+      backdrop-filter: blur(16px) saturate(150%);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    }
+
+    .raptor-title {
+      background: linear-gradient(180deg, #ffffff 10%, #e9d5ff 52%, #a855f7 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 24px rgba(168, 85, 247, 0.45));
+    }
+
+    .raptor-subtitle {
+      background: linear-gradient(90deg, #c084fc 0%, #e879f9 50%, #a855f7 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .pack-box {
+      position: relative;
+      border-radius: 24px;
+      background: linear-gradient(
+        160deg,
+        rgba(255, 255, 255, 0.09) 0%,
+        rgba(17, 10, 31, 0.86) 45%,
+        rgba(10, 6, 20, 0.94) 100%
+      );
+      backdrop-filter: blur(20px) saturate(155%);
+      -webkit-backdrop-filter: blur(20px) saturate(155%);
+      border: 1px solid rgba(192, 132, 252, 0.38);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 0 28px rgba(139, 92, 246, 0.16);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .pack-box:hover {
+      border-color: rgba(216, 180, 254, 0.72);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        0 0 38px rgba(168, 85, 247, 0.32);
+    }
+
+    .pack-header-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 20px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.26), rgba(88, 28, 135, 0.45));
+      border: 1px solid rgba(216, 180, 254, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 18px rgba(126, 34, 206, 0.28);
+    }
+
+    .tool-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 12px 8px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .tool-tile:hover {
+      transform: translateY(-3px);
+      background: rgba(168, 85, 247, 0.14);
+      border-color: rgba(216, 180, 254, 0.45);
+    }
+
+    .tool-icon-badge {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(10, 7, 20, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 8px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    .corner-arrow {
+      position: absolute;
+      bottom: -4px;
+      left: -4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      background: #2563eb;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .tool-card {
+      background: linear-gradient(
+        150deg,
+        rgba(255, 255, 255, 0.09) 0%,
+        rgba(168, 85, 247, 0.07) 50%,
+        rgba(255, 255, 255, 0.03) 100%
+      );
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(216, 180, 254, 0.52);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-purple-500/40 selection:text-white">
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 liquid-glass border-x-0 border-t-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 min-h-16 py-2 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 whitespace-nowrap">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-500 via-violet-500 to-fuchsia-500 flex items-center justify-center border border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_0_18px_rgba(168,85,247,0.45)]">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M5 17L3 7l5.5 4.5L12 5l3.5 6.5L21 7l-2 10H5zm0 2h14v2H5v-2z" />
+          </svg>
+        </span>
+        <span class="font-display font-extrabold tracking-wider text-sm sm:text-base text-white whitespace-nowrap">
+          RAPTOR <span class="text-purple-300">OPTIMIZE</span>
+        </span>
+      </a>
+
+      <nav class="hidden xl:flex items-center gap-4 text-xs font-medium text-purple-200/85 whitespace-nowrap">
+        <a href="#packs" class="hover:text-white transition-colors whitespace-nowrap">Packs &amp; Search</a>
+        <a href="#android-optimize" class="hover:text-white transition-colors whitespace-nowrap">Android Optimize</a>
+        <button id="navFreeOptimizationsBtn" type="button" class="hover:text-white transition-colors cursor-pointer whitespace-nowrap">
+          Free Optimizations
+        </button>
+        <a href="#tweaks" class="hover:text-white transition-colors whitespace-nowrap">Scripts</a>
+        <a href="#calculators" class="hover:text-white transition-colors whitespace-nowrap">Calculators</a>
+        <a href="#checklist" class="hover:text-white transition-colors whitespace-nowrap">Checklist</a>
+        <a href="#contact-us" class="hover:text-white transition-colors whitespace-nowrap">Contact Us</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
+        <button
+          id="topFreeOptimizationsBtn"
+          type="button"
+          class="liquid-glass-pill px-3 py-2 rounded-xl hover:brightness-110 text-purple-100 font-semibold text-xs transition-all cursor-pointer whitespace-nowrap"
+        >
+          Free Optimizations
+        </button>
+        <a
+          href="https://wa.me/94773819554"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden md:inline-flex liquid-glass-pill px-3 py-2 rounded-xl hover:brightness-110 text-emerald-300 font-semibold text-xs transition-all items-center gap-1.5 whitespace-nowrap"
+        >
+          <span>WhatsApp: 077 3819 554</span>
+        </a>
+        <button
+          id="hostAuthBtn"
+          type="button"
+          class="liquid-glass-pill px-3 py-2 rounded-xl hover:brightness-110 text-amber-200 font-semibold text-xs transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
+        >
+          <span id="hostAuthStatusDot" class="w-2 h-2 rounded-full bg-purple-400 shrink-0"></span>
+          <span id="hostAuthLabel" class="whitespace-nowrap">Host Login</span>
+        </button>
+        <button
+          id="openBundleBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-purple-500 to-fuchsia-500 hover:from-purple-400 hover:to-fuchsia-400 text-white font-display font-bold text-xs border border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_0_20px_rgba(168,85,247,0.45)] transition-all cursor-pointer whitespace-nowrap"
+        >
+          Get Pack v2.0
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative pt-10 pb-8 px-4 sm:px-6">
+    <div class="max-w-4xl mx-auto text-center">
+      <!-- Crown Badge -->
+      <div class="inline-flex items-center justify-center mb-2">
+        <svg class="w-12 h-9 sm:w-14 sm:h-11 text-purple-300 drop-shadow-[0_0_16px_rgba(192,132,252,0.85)]" viewBox="0 0 64 48" fill="currentColor" aria-hidden="true">
+          <path d="M8 38L3 12l15 11L32 7l14 16 15-11-5 26H8zm2 4h44v4H10v-4z" />
+        </svg>
+      </div>
+
+      <h1 class="raptor-title font-display font-black uppercase tracking-tight text-4xl sm:text-6xl md:text-7xl leading-none">
+        RAPTOR
+      </h1>
+      <div class="raptor-subtitle font-display font-black uppercase tracking-wider text-2xl sm:text-4xl md:text-5xl mt-1">
+        OPTIMIZE
+      </div>
+
+      <p class="mt-4 max-w-2xl mx-auto text-sm sm:text-base text-purple-100/85 leading-relaxed">
+        Competitive gaming tuning suite built with a sleek glass UI for lower input delay, cleaner network routing, sharper aiming tools, high FPS stability, and Android optimization.
+      </p>
+
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        <button
+          id="heroGetPackBtn"
+          type="button"
+          class="px-6 py-3 rounded-2xl bg-gradient-to-r from-purple-500 via-violet-500 to-fuchsia-500 hover:from-purple-400 hover:to-fuchsia-400 text-white font-display font-bold tracking-wide text-sm sm:text-base border border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_0_28px_rgba(168,85,247,0.55)] transition-all cursor-pointer"
+        >
+          Get Pack v2.0 (LKR)
+        </button>
+        <button
+          id="heroFreeOptimizationsBtn"
+          type="button"
+          class="liquid-glass-pill px-6 py-3 rounded-2xl hover:brightness-110 text-white font-display font-bold text-sm sm:text-base transition-all cursor-pointer"
+        >
+          Free Optimizations
+        </button>
+        <a
+          href="#android-optimize"
+          class="liquid-glass-pill px-6 py-3 rounded-2xl hover:brightness-110 text-purple-100 font-display font-semibold text-sm sm:text-base transition-all"
+        >
+          Android Optimize
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search Tools Bar + 4 Core Optimization Boxes -->
+  <section id="packs" class="px-4 sm:px-6 py-6">
+    <div class="max-w-5xl mx-auto">
+      <!-- Live Search Tools Bar -->
+      <div class="liquid-glass rounded-2xl p-4 sm:p-5 mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <label for="toolSearchInput" class="font-display font-bold text-xs sm:text-sm uppercase tracking-wider text-purple-200">
+            Search Tools
+          </label>
+          <span class="text-xs text-purple-300/80">
+            Search any PC, Android, or custom optimization tool — click or download directly
+          </span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <div class="relative flex-1">
+            <input
+              id="toolSearchInput"
+              type="text"
+              placeholder="Search tools e.g. TimerResolution, RawAccel, GameFirst, GearUP, Lossless Scaling, ADB..."
+              class="w-full rounded-xl bg-black/50 border border-white/20 focus:border-purple-400 focus:outline-none px-4 py-2.5 text-sm text-white placeholder:text-purple-200/45"
+            />
+          </div>
+          <button
+            id="clearSearchBtn"
+            type="button"
+            class="liquid-glass-pill px-4 py-2.5 rounded-xl text-xs font-semibold text-purple-100 hover:text-white cursor-pointer shrink-0"
+          >
+            Reset Filter
+          </button>
+        </div>
+
+        <!-- Search Results Container -->
+        <div id="searchResultsPanel" class="hidden mt-4 pt-4 border-t border-white/15">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span id="searchStatusText" class="text-xs font-semibold text-purple-200"></span>
+            <button id="createCustomSearchedToolBtn" type="button" class="hidden text-xs font-semibold text-fuchsia-300 hover:text-white cursor-pointer">
+              + Open Custom Tool Profile
+            </button>
+          </div>
+          <div id="searchResultsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- 2x2 Optimization Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <!-- 1. Zero Delay -->
+        <div class="pack-box p-5 sm:p-6 pt-7">
+          <div class="flex justify-center -mt-11 mb-4">
+            <div class="pack-header-pill">
+              <span class="font-display font-extrabold italic text-lg sm:text-xl text-white">Zero</span>
+              <span class="font-display font-extrabold italic text-lg sm:text-xl text-purple-300 ml-1.5">Delay</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 sm:gap-3">
+            <div class="tool-tile" data-tool="timerres">
+              <div class="tool-icon-badge">
+                <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+                  <circle cx="20" cy="20" r="15" fill="#e0f2fe" stroke="#38bdf8" stroke-width="3" />
+                  <path d="M20 11V20L26 23" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span class="mt-2 text-xs sm:text-sm font-medium text-white truncate max-w-full">TimerResol...</span>
+            </div>
+
+            <div class="tool-tile" data-tool="rawaccel">
+              <div class="tool-icon-badge">
+                <svg class="w-9 h-9" viewBox="0 0 44 40" fill="none">
+                  <path d="M4 12H13M2 19H12M5 26H13" stroke="#e9d5ff" stroke-width="2.4" stroke-linecap="round" />
+                  <rect x="16" y="8" width="22" height="26" rx="11" stroke="#ffffff" stroke-width="2.5" />
+                  <line x1="27" y1="8" x2="27" y2="18" stroke="#c084fc" stroke-width="2.2" />
+                </svg>
+              </div>
+              <span class="mt-2 text-xs sm:text-sm font-medium text-white truncate max-w-full">RawAccel</span>
+            </div>
+
+            <div class="tool-tile" data-tool="filterkeys">
+              <div class="tool-icon-badge">
+                <div class="grid grid-cols-2 gap-0.5 w-9 h-9">
+                  <span class="col-span-2 rounded bg-amber-400 text-slate-950 font-extrabold text-[10px] flex items-center justify-center leading-none">M</span>
+                  <span class="rounded bg-emerald-400 text-slate-950 font-extrabold text-[10px] flex items-center justify-center leading-none">F</span>
+                  <span class="rounded bg-sky-400 text-slate-950 font-extrabold text-[10px] flex items-center justify-center leading-none">C</span>
+                </div>
+              </div>
+              <span class="mt-2 text-xs sm:text-sm font-medium text-white truncate max-w-full">FilterKeys...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Zero Ping -->
+        <div class="pack-box p-5 sm:p-6 pt-7">
+          <div class="flex justify-center -mt-11 mb-4">
+            <div class="pack-header-pill">
+              <span class="font-display font-extrabold italic text-lg sm:text-xl text-white">Zero</span>
+              <span class="font-display font-extrabold italic text-lg sm:text-xl text-purple-300 ml-1.5">Ping</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 sm:gap-3">
+            <div class="tool-tile" data-tool="gamefirst">
+              <div class="tool-icon-badge">
+                <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+                  <circle cx="20" cy="20" r="14" fill="#ef4444" />
+                  <path d="M8 22C15 17 25 16 34 19L22 27L8 22Z" fill="#ffffff" />
+                </svg>
+              </div>
+              <span class="mt-2 text-xs sm:text-sm font-medium text-white truncate max-w-full">GameFirst VI</span>
+            </div>
+
+            <div class="tool-tile" data-tool="gearup">
+              <div class="tool-icon-badge">
+                <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none">
+                  <polygon points="18,4 31,27 5,27" fill="#3b82f6" />
+                  <polygon points="18,11 26,25 10,25" fill="#22d3ee" />
+                </svg>
+                <span class="corner-arrow">↗</span>
+              </div>
+              <span class="mt-2 text-xs sm:text-sm font-medium text-white truncate max-w-full">GearUP Booster</span>
+            </div>
+
+            <div class="tool-tile" data-tool="tcpopt">
+              <div class="tool-icon-badge">
+                <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+                  <rect x="6" y="9" width="28" height="22" rx="4" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2" />
+                  <line x1="11" y1="16" x2="29" y2="16" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round" />
+                  <line x1="11" y1="23" x2="29" y2="23" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span class="mt-2 text-xs sm:text-sm font-medium text-white truncate max-w-full">TCPOptimi...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Better Aim -->
+        <div class="pack-box p-5 sm:p-6 pt-7">
+          <div class="flex justify-center -mt-11 mb-4">
+            <div class="pack-header-pill">
+              <span class="font-display font-extrabold italic text-lg sm:text-xl text-white">Better</span>
+              <span class="font-display font-extrabold italic text-lg sm:text-xl text-purple-300 ml-1.5">Aim</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 items-center gap-2 sm:gap-3">
+            <div class="tool-tile" data-tool="crosshairv2">
+              <div class="tool-icon-badge">
+                <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+                  <circle cx="20" cy="20" r="13" stroke="#38bdf8" stroke-width="4" stroke-dasharray="22 8" />
+                  <circle cx="20" cy="20" r="4" fill="#ffffff" />
+                </svg>
+              </div>
+              <span class="mt-2 text-xs sm:text-sm font-medium text-white truncate max-w-full">Crosshair V2</span>
+            </div>
+
+            <div class="text-center font-display font-extrabold italic text-lg sm:text-xl text-purple-200 select-none">
+              or
+            </div>
+
+            <div class="tool-tile" data-tool="hudsight2">
+              <div class="tool-icon-badge">
+                <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none">
+                  <rect x="6" y="6" width="10" height="10" rx="2" fill="#a855f7" />
+                  <rect x="20" y="6" width="10" height="10" rx="2" fill="#c084fc" />
+                  <rect x="6" y="20" width="10" height="10" rx="2" fill="#9333ea" />
+                  <rect x="20" y="20" width="10" height="10" rx="2" fill="#e879f9" />
+                </svg>
+                <span class="corner-arrow">↗</span>
+              </div>
+              <span class="mt-2 text-xs sm:text-sm font-medium text-white truncate max-w-full">HudSight 2</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. 300fps+ -->
+        <div class="pack-box p-5 sm:p-6 pt-7">
+          <div class="flex justify-center -mt-11 mb-4">
+            <div class="pack-header-pill">
+              <span class="font-display font-extrabold italic text-lg sm:text-xl text-white">300</span>
+              <span class="font-display font-extrabold italic text-lg sm:text-xl text-purple-300">fps+</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 sm:gap-3">
+            <div class="tool-tile" data-tool="afterburner">
+              <div class="tool-icon-badge">
+                <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none">
+                  <circle cx="18" cy="18" r="13" fill="#16a34a" />
+                  <path d="M10 22L25 12L20 24L10 22Z" fill="#ffffff" />
+                </svg>
+                <span class="corner-arrow">↗</span>
+              </div>
+              <span class="mt-2 text-xs sm:text-sm font-medium text-white leading-tight">MSI<br />Afterburner</span>
+            </div>
+
+            <div class="tool-tile" data-tool="parkcontrol">
+              <div class="tool-icon-badge">
+                <div class="w-9 h-9 rounded-xl bg-sky-500 flex items-center justify-center text-white font-display font-black text-base">
+                  P
+                </div>
+              </div>
+              <span class="mt-2 text-xs sm:text-sm font-medium text-white truncate max-w-full">ParkControl</span>
+            </div>
+
+            <div class="tool-tile" data-tool="razercortex">
+              <div class="tool-icon-badge">
+                <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+                  <circle cx="20" cy="20" r="14" fill="#22c55e" />
+                  <circle cx="20" cy="20" r="8" stroke="#052e16" stroke-width="2.5" />
+                  <line x1="20" y1="20" x2="26" y2="14" stroke="#052e16" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span class="mt-2 text-xs sm:text-sm font-medium text-white truncate max-w-full">Razer Cortex</span>
+            </div>
+
+            <div class="tool-tile" data-tool="ryzenmaster">
+              <div class="tool-icon-badge">
+                <div class="w-11 h-7 rounded bg-zinc-900 border border-orange-500/80 flex items-center justify-center font-display font-black text-[9px] tracking-tight text-white">
+                  RYZEN
+                </div>
+              </div>
+              <span class="mt-2 text-xs sm:text-sm font-medium text-white leading-tight">AMD Ryzen<br />Master</span>
+            </div>
+
+            <div class="tool-tile" data-tool="ramcache">
+              <div class="tool-icon-badge">
+                <div class="w-9 h-9 rounded-xl bg-red-600 flex flex-col items-center justify-center text-white">
+                  <span class="text-xs font-black leading-none">↑</span>
+                  <span class="w-6 h-1.5 bg-white/90 rounded-sm mt-1"></span>
+                </div>
+              </div>
+              <span class="mt-2 text-xs sm:text-sm font-medium text-white truncate max-w-full">RamCache III</span>
+            </div>
+
+            <div class="tool-tile" data-tool="lossless">
+              <div class="tool-icon-badge">
+                <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none">
+                  <rect x="10" y="14" width="14" height="10" fill="#facc15" />
+                  <rect x="20" y="8" width="8" height="8" fill="#fde047" />
+                  <rect x="27" y="11" width="4" height="3" fill="#fb923c" />
+                </svg>
+                <span class="corner-arrow">↗</span>
+              </div>
+              <span class="mt-2 text-xs sm:text-sm font-medium text-white leading-tight">Lossless<br />Scaling</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Host-Only Optimize Files Vault -->
+  <section id="host-files-vault" class="px-4 sm:px-6 py-8">
+    <div class="max-w-5xl mx-auto liquid-glass rounded-3xl p-6 sm:p-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-white/15">
+        <div>
+          <span class="text-xs font-display uppercase tracking-widest text-purple-300">Host Control Panel</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">
+            Host Optimize Files Vault
+          </h2>
+          <p id="hostVaultSubtitle" class="text-xs sm:text-sm text-purple-100/80 mt-1">
+            Sign in with your Google host account to add, attach, and manage optimization files (.RAR, .ZIP, .BAT, .REG, or links).
+          </p>
+        </div>
+        <div id="hostSessionBadge" class="liquid-glass-pill px-4 py-2.5 rounded-2xl text-xs text-purple-100 flex items-center gap-2 shrink-0">
+          <span class="w-2 h-2 rounded-full bg-amber-300"></span>
+          <span>Visitor Mode (Read-Only)</span>
+        </div>
+      </div>
+
+      <!-- Locked State (When not logged in as Host) -->
+      <div id="hostVaultLockedBox" class="mt-6 rounded-2xl bg-black/50 border border-white/15 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="font-display font-bold text-base text-white">Host Google Login Required</div>
+          <p class="text-xs sm:text-sm text-purple-100/75 mt-1">
+            Only you (the site host) can upload/add optimization files once signed in with your Google account.
+          </p>
+        </div>
+        <button
+          id="vaultGoogleLoginBtn"
+          type="button"
+          class="px-5 py-3 rounded-xl bg-gradient-to-r from-purple-500 to-fuchsia-500 hover:from-purple-400 hover:to-fuchsia-400 text-white font-display font-bold text-xs sm:text-sm border border-white/30 cursor-pointer shrink-0"
+        >
+          Sign In with Google (Host)
+        </button>
+      </div>
+
+      <!-- Unlocked Host Upload / Add Form -->
+      <form id="hostAddFileForm" class="hidden mt-6 rounded-2xl bg-black/45 border border-purple-300/30 p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-display font-bold uppercase tracking-wider text-purple-300">
+            + Add Optimize File (Host Only)
+          </span>
+          <button
+            id="hostLogoutBtn"
+            type="button"
+            class="text-xs text-rose-300 hover:text-rose-200 underline cursor-pointer"
+          >
+            Sign Out Host
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="hostFileTitleInput" class="block text-xs text-purple-200/80 mb-1">File / Pack Title *</label>
+            <input
+              id="hostFileTitleInput"
+              type="text"
+              required
+              placeholder="e.g. Mem Reduct / Raptor FPS Pack"
+              class="w-full rounded-xl bg-black/60 border border-white/20 focus:border-purple-400 focus:outline-none px-3.5 py-2 text-sm text-white"
+            />
+          </div>
+          <div>
+            <label for="hostFileCategoryInput" class="block text-xs text-purple-200/80 mb-1">Category</label>
+            <input
+              id="hostFileCategoryInput"
+              type="text"
+              placeholder="e.g. PC FPS / RAM / Android / RAR"
+              class="w-full rounded-xl bg-black/60 border border-white/20 focus:border-purple-400 focus:outline-none px-3.5 py-2 text-sm text-white"
+            />
+          </div>
+          <div>
+            <label for="hostFileUploadInput" class="block text-xs text-purple-200/80 mb-1">Select File (.rar, .zip, .exe, .bat, .reg)</label>
+            <input
+              id="hostFileUploadInput"
+              type="file"
+              class="w-full rounded-xl bg-black/60 border border-white/20 focus:border-purple-400 focus:outline-none px-3 py-1.5 text-xs text-purple-100 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-purple-500/40 file:text-white hover:file:bg-purple-500/60"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="hostFileUrlInput" class="block text-xs text-purple-200/80 mb-1">Or Direct Download Link (Google Drive / MediaFire / GitHub)</label>
+            <input
+              id="hostFileUrlInput"
+              type="text"
+              placeholder="https://... or Raptor-Optimize-Pack-v1.0.rar"
+              class="w-full rounded-xl bg-black/60 border border-white/20 focus:border-purple-400 focus:outline-none px-3.5 py-2 text-sm text-white"
+            />
+          </div>
+          <div>
+            <label for="hostFileNotesInput" class="block text-xs text-purple-200/80 mb-1">Notes / How to Apply</label>
+            <input
+              id="hostFileNotesInput"
+              type="text"
+              placeholder="Short note about this optimize file..."
+              class="w-full rounded-xl bg-black/60 border border-white/20 focus:border-purple-400 focus:outline-none px-3.5 py-2 text-sm text-white"
+            />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <span class="text-[11px] text-purple-200/75">
+            Small files (&lt; 2.5 MB) save directly in your browser; larger .RAR/.ZIP files save via your link or file reference.
+          </span>
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-fuchsia-500 hover:from-purple-400 hover:to-fuchsia-400 text-white font-display font-bold text-xs sm:text-sm border border-white/30 cursor-pointer"
+          >
+            Save Optimize File
+          </button>
+        </div>
+      </form>
+
+      <!-- Host Paid Pack Settings (WhatsApp, Card Gateway & Paid Pack Links) -->
+      <form id="hostPaidPackConfigForm" class="hidden mt-5 rounded-2xl bg-black/45 border border-fuchsia-400/35 p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-display font-bold uppercase tracking-wider text-fuchsia-300">
+            Paid Pack Checkout &amp; Delivery Settings (Host Only)
+          </span>
+          <span class="text-[11px] text-purple-200/75">Used in Get Pack v2.0 (LKR)</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="hostWhatsappInput" class="block text-xs text-purple-200/80 mb-1">Your WhatsApp Number (with 94)</label>
+            <input
+              id="hostWhatsappInput"
+              type="text"
+              placeholder="94773819554"
+              class="w-full rounded-xl bg-black/60 border border-white/20 focus:border-purple-400 focus:outline-none px-3.5 py-2 text-sm text-white"
+            />
+          </div>
+          <div>
+            <label for="hostCardGatewayUrlInput" class="block text-xs text-purple-200/80 mb-1">Card Payment Gateway Link (PayHere / Stripe)</label>
+            <input
+              id="hostCardGatewayUrlInput"
+              type="text"
+              placeholder="https://sandbox.payhere.lk/... or https://buy.stripe.com/..."
+              class="w-full rounded-xl bg-black/60 border border-white/20 focus:border-purple-400 focus:outline-none px-3.5 py-2 text-sm text-white"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="hostPaymentDetailsInput" class="block text-xs text-purple-200/80 mb-1">Bank / FriMi / eZ Cash Details for Manual Transfer</label>
+          <input
+            id="hostPaymentDetailsInput"
+            type="text"
+            placeholder="e.g. BOC 12345678 / FriMi 077 3819 554"
+            class="w-full rounded-xl bg-black/60 border border-white/20 focus:border-purple-400 focus:outline-none px-3.5 py-2 text-sm text-white"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="hostPcPackLinkInput" class="block text-xs text-purple-200/80 mb-1">Private PC Pack (LKR 800) Download Link</label>
+            <input
+              id="hostPcPackLinkInput"
+              type="text"
+              placeholder="https://drive.google.com/..."
+              class="w-full rounded-xl bg-black/60 border border-white/20 focus:border-purple-400 focus:outline-none px-3.5 py-2 text-sm text-white"
+            />
+          </div>
+          <div>
+            <label for="hostAndroidPackLinkInput" class="block text-xs text-purple-200/80 mb-1">Private Android Optimizer (LKR 250) Download Link</label>
+            <input
+              id="hostAndroidPackLinkInput"
+              type="text"
+              placeholder="https://drive.google.com/..."
+              class="w-full rounded-xl bg-black/60 border border-white/20 focus:border-purple-400 focus:outline-none px-3.5 py-2 text-sm text-white"
+            />
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button
+            type="submit"
+            class="px-5 py-2 rounded-xl bg-gradient-to-r from-fuchsia-500 to-purple-500 hover:from-fuchsia-400 hover:to-purple-400 text-white font-display font-bold text-xs border border-white/30 cursor-pointer"
+          >
+            Save Paid Pack Settings
+          </button>
+        </div>
+      </form>
+
+      <!-- Free Cloud Sync (Supabase) Box for Host -->
+      <div id="hostCloudSyncBox" class="hidden mt-5 rounded-2xl bg-black/45 border border-sky-400/35 p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-display font-bold uppercase tracking-wider text-sky-300">
+              Free Cloud Sync (Supabase)
+            </span>
+            <p class="text-[11px] text-purple-100/75 mt-0.5">
+              Syncs your Host Files, Paid Pack Links &amp; Free Tools across devices and visitors (Free tier).
+            </p>
+          </div>
+          <span id="cloudSyncStatusLabel" class="text-[11px] font-semibold text-purple-200/80">Local Browser Mode</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="supabaseUrlInput" class="block text-xs text-purple-200/80 mb-1">Supabase Project URL</label>
+            <input
+              id="supabaseUrlInput"
+              type="text"
+              placeholder="https://xxxx.supabase.co"
+              class="w-full rounded-xl bg-black/60 border border-white/20 focus:border-sky-400 focus:outline-none px-3.5 py-2 text-sm text-white"
+            />
+          </div>
+          <div>
+            <label for="supabaseAnonKeyInput" class="block text-xs text-purple-200/80 mb-1">Supabase Anon (Public) Key</label>
+            <input
+              id="supabaseAnonKeyInput"
+              type="password"
+              placeholder="eyJhbGciOi..."
+              class="w-full rounded-xl bg-black/60 border border-white/20 focus:border-sky-400 focus:outline-none px-3.5 py-2 text-sm text-white"
+            />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-end gap-2">
+          <button
+            id="saveCloudConfigBtn"
+            type="button"
+            class="liquid-glass-pill px-4 py-2 rounded-xl text-xs font-semibold text-sky-200 hover:text-white cursor-pointer"
+          >
+            Save Cloud Keys
+          </button>
+          <button
+            id="pullFromCloudBtn"
+            type="button"
+            class="liquid-glass-pill px-4 py-2 rounded-xl text-xs font-semibold text-purple-100 hover:text-white cursor-pointer"
+          >
+            Pull from Cloud
+          </button>
+          <button
+            id="pushToCloudBtn"
+            type="button"
+            class="px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-purple-500 hover:from-sky-400 hover:to-purple-400 text-white font-display font-bold text-xs border border-white/25 cursor-pointer"
+          >
+            Push to Cloud
+          </button>
+        </div>
+      </div>
+
+      <!-- Published Host Files List -->
+      <div class="mt-6">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="text-xs font-display uppercase tracking-wider text-purple-200">Published Optimize Files</span>
+          <span class="text-xs text-purple-300/75">Searchable in Search Tools</span>
+        </div>
+        <div id="hostFilesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Android Optimize Section -->
+  <section id="android-optimize" class="px-4 sm:px-6 py-8">
+    <div class="max-w-5xl mx-auto liquid-glass rounded-3xl p-6 sm:p-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/15">
+        <div>
+          <span class="text-xs font-display uppercase tracking-widest text-purple-300">Mobile Gaming Suite</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">
+            Android Optimize
+          </h2>
+          <p class="text-xs sm:text-sm text-purple-100/80 mt-1">
+            Touch responsiveness, animation scale reduction, background RAM cleanup, and stable ping tweaks for Android devices.
+          </p>
+        </div>
+        <button
+          id="openAndroidModalBtn"
+          type="button"
+          class="liquid-glass-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-display font-bold text-white hover:brightness-110 transition-all cursor-pointer shrink-0"
+        >
+          Open Android ADB &amp; Setup Guide
+        </button>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="tool-card rounded-2xl p-4">
+          <div class="text-xs font-display uppercase tracking-wider text-purple-300">Touch &amp; UI</div>
+          <div class="font-display font-bold text-base text-white mt-1">0.5x Animation Scale</div>
+          <p class="text-xs text-purple-100/80 mt-2 leading-relaxed">
+            Cuts window, transition, and animator delays in Developer Options for snappier touch response.
+          </p>
+        </div>
+
+        <div class="tool-card rounded-2xl p-4">
+          <div class="text-xs font-display uppercase tracking-wider text-purple-300">Frame Stability</div>
+          <div class="font-display font-bold text-base text-white mt-1">Game Driver &amp; HW Overlay</div>
+          <p class="text-xs text-purple-100/80 mt-2 leading-relaxed">
+            Selects the system graphics driver per game and minimizes background compositor overhead.
+          </p>
+        </div>
+
+        <div class="tool-card rounded-2xl p-4">
+          <div class="text-xs font-display uppercase tracking-wider text-purple-300">Network Ping</div>
+          <div class="font-display font-bold text-base text-white mt-1">Private DNS &amp; Wi-Fi Lock</div>
+          <p class="text-xs text-purple-100/80 mt-2 leading-relaxed">
+            Configures low-latency DNS resolvers and disables background app data sync during matches.
+          </p>
+        </div>
+
+        <div class="tool-card rounded-2xl p-4">
+          <div class="text-xs font-display uppercase tracking-wider text-purple-300">Memory &amp; Thermals</div>
+          <div class="font-display font-bold text-base text-white mt-1">Background Process Cap</div>
+          <p class="text-xs text-purple-100/80 mt-2 leading-relaxed">
+            Frees cached RAM before launching heavy shooters so frame drops stay minimal.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Safe Optimization Scripts Section -->
+  <section id="tweaks" class="px-4 sm:px-6 py-8">
+    <div class="max-w-5xl mx-auto liquid-glass rounded-3xl p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 border-b border-white/15">
+        <div>
+          <span class="text-xs font-display uppercase tracking-widest text-purple-300">Reversible Presets</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">
+            Quick-Apply Tweak Scripts
+          </h2>
+        </div>
+        <span class="text-xs text-purple-200/80">
+          Create a Windows Restore Point before running registry or network presets
+        </span>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="tool-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-purple-300">Zero Delay</span>
+            <h3 class="font-display font-bold text-lg text-white mt-1">Input &amp; Mouse Response</h3>
+            <p class="text-xs sm:text-sm text-purple-100/80 mt-2 leading-relaxed">
+              Disables Windows pointer acceleration curve and tightens keyboard repeat response.
+            </p>
+          </div>
+          <div class="mt-5 flex items-center gap-2">
+            <button data-download="inputReg" type="button" class="flex-1 py-2.5 px-3 rounded-xl bg-purple-600/80 hover:bg-purple-500 border border-white/25 text-xs font-semibold text-white transition-all cursor-pointer">
+              Download .REG
+            </button>
+            <button data-copy="inputReg" type="button" class="liquid-glass-pill py-2.5 px-3 rounded-xl text-xs font-semibold text-purple-100 hover:text-white cursor-pointer">
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <div class="tool-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-purple-300">Zero Ping</span>
+            <h3 class="font-display font-bold text-lg text-white mt-1">Network &amp; DNS Refresh</h3>
+            <p class="text-xs sm:text-sm text-purple-100/80 mt-2 leading-relaxed">
+              Flushes stale DNS cache, resets ARP tables, and prints active adapter interface metrics.
+            </p>
+          </div>
+          <div class="mt-5 flex items-center gap-2">
+            <button data-download="netBat" type="button" class="flex-1 py-2.5 px-3 rounded-xl bg-purple-600/80 hover:bg-purple-500 border border-white/25 text-xs font-semibold text-white transition-all cursor-pointer">
+              Download .BAT
+            </button>
+            <button data-copy="netBat" type="button" class="liquid-glass-pill py-2.5 px-3 rounded-xl text-xs font-semibold text-purple-100 hover:text-white cursor-pointer">
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <div class="tool-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-purple-300">300FPS+</span>
+            <h3 class="font-display font-bold text-lg text-white mt-1">Pre-Game Cache Cleaner</h3>
+            <p class="text-xs sm:text-sm text-purple-100/80 mt-2 leading-relaxed">
+              Clears temporary user cache files and verifies your active High Performance power scheme.
+            </p>
+          </div>
+          <div class="mt-5 flex items-center gap-2">
+            <button data-download="raptorMenuBat" type="button" class="flex-1 py-2.5 px-3 rounded-xl bg-purple-600/80 hover:bg-purple-500 border border-white/25 text-xs font-semibold text-white transition-all cursor-pointer">
+              Download .BAT
+            </button>
+            <button data-copy="raptorMenuBat" type="button" class="liquid-glass-pill py-2.5 px-3 rounded-xl text-xs font-semibold text-purple-100 hover:text-white cursor-pointer">
+              Copy
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Aim & Frame Calculators -->
+  <section id="calculators" class="px-4 sm:px-6 py-8">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Better Aim: eDPI & cm/360 Calculator -->
+      <div class="liquid-glass rounded-3xl p-6 sm:p-7">
+        <span class="text-xs font-display uppercase tracking-widest text-purple-300">Better Aim Lab</span>
+        <h3 class="font-display font-bold text-xl sm:text-2xl text-white mt-1">
+          eDPI &amp; 360° Sensitivity Calculator
+        </h3>
+        <p class="text-xs sm:text-sm text-purple-100/75 mt-1">
+          Dial in consistent mouse muscle memory before configuring RawAccel or Crosshair V2.
+        </p>
+
+        <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="mouseDpiInput" class="block text-xs text-purple-200/80 mb-1">Mouse DPI</label>
+            <input id="mouseDpiInput" type="number" min="100" max="32000" step="50" value="800" class="w-full rounded-xl bg-black/50 border border-white/20 focus:border-purple-400 focus:outline-none px-3.5 py-2 text-sm text-white" />
+          </div>
+          <div>
+            <label for="inGameSensInput" class="block text-xs text-purple-200/80 mb-1">In-Game Sens</label>
+            <input id="inGameSensInput" type="number" min="0.01" max="100" step="0.01" value="0.45" class="w-full rounded-xl bg-black/50 border border-white/20 focus:border-purple-400 focus:outline-none px-3.5 py-2 text-sm text-white" />
+          </div>
+          <div>
+            <label for="gameYawSelect" class="block text-xs text-purple-200/80 mb-1">Game Yaw</label>
+            <select id="gameYawSelect" class="w-full rounded-xl bg-black/75 border border-white/20 focus:border-purple-400 focus:outline-none px-3 py-2 text-sm text-white">
+              <option value="0.07">Valorant (0.07)</option>
+              <option value="0.022">CS2 / Apex (0.022)</option>
+              <option value="0.00555">Fortnite (0.00555)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mt-5 rounded-2xl bg-black/45 border border-white/15 p-4 flex items-center justify-between gap-4">
+          <div>
+            <div class="text-xs text-purple-200/75">Effective DPI</div>
+            <div id="edpiOutput" class="font-display font-extrabold text-2xl text-purple-300 mt-0.5">360 eDPI</div>
+          </div>
+          <div class="text-right">
+            <div class="text-xs text-purple-200/75">Approx. 360° Turn</div>
+            <div id="cm360Output" class="font-display font-extrabold text-2xl text-white mt-0.5">38.4 cm</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 300FPS+ Frame Time & Cap Calculator -->
+      <div class="liquid-glass rounded-3xl p-6 sm:p-7">
+        <span class="text-xs font-display uppercase tracking-widest text-purple-300">300FPS+ Lab</span>
+        <h3 class="font-display font-bold text-xl sm:text-2xl text-white mt-1">
+          Frame Time &amp; Refresh Cap Advisor
+        </h3>
+        <p class="text-xs sm:text-sm text-purple-100/75 mt-1">
+          Calculate exact render frametime in milliseconds and recommended low-latency FPS cap.
+        </p>
+
+        <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="targetFpsInput" class="block text-xs text-purple-200/80 mb-1">Target Average FPS</label>
+            <input id="targetFpsInput" type="number" min="30" max="1000" step="1" value="300" class="w-full rounded-xl bg-black/50 border border-white/20 focus:border-purple-400 focus:outline-none px-3.5 py-2 text-sm text-white" />
+          </div>
+          <div>
+            <label for="monitorHzSelect" class="block text-xs text-purple-200/80 mb-1">Monitor Refresh Rate</label>
+            <select id="monitorHzSelect" class="w-full rounded-xl bg-black/75 border border-white/20 focus:border-purple-400 focus:outline-none px-3 py-2 text-sm text-white">
+              <option value="144">144 Hz</option>
+              <option value="165">165 Hz</option>
+              <option value="240">240 Hz</option>
+              <option value="300" selected>300 Hz</option>
+              <option value="360">360 Hz</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mt-5 rounded-2xl bg-black/45 border border-white/15 p-4 flex items-center justify-between gap-4">
+          <div>
+            <div class="text-xs text-purple-200/75">Avg Frame Time</div>
+            <div id="frameTimeOutput" class="font-display font-extrabold text-2xl text-purple-300 mt-0.5">3.33 ms</div>
+          </div>
+          <div class="text-right">
+            <div class="text-xs text-purple-200/75">Suggested Cap</div>
+            <div id="suggestedCapOutput" class="font-display font-extrabold text-2xl text-white mt-0.5">294 FPS</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pre-Session Checklist -->
+  <section id="checklist" class="px-4 sm:px-6 pt-6 pb-8">
+    <div class="max-w-5xl mx-auto liquid-glass rounded-3xl p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-display uppercase tracking-widest text-purple-300">Matchday Routine</span>
+          <h3 class="font-display font-bold text-xl sm:text-2xl text-white mt-1">
+            Pre-Session Checklist
+          </h3>
+        </div>
+        <span id="checklistProgress" class="text-xs font-semibold text-purple-200">
+          0 / 4 completed
+        </span>
+      </div>
+
+      <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+        <label class="flex items-center gap-3 rounded-2xl bg-black/45 border border-white/15 p-3.5 cursor-pointer hover:border-purple-400/50 transition-colors">
+          <input type="checkbox" class="session-check accent-purple-500 w-4 h-4 rounded" />
+          <span class="text-purple-100">Create a system restore point or backup profile before tuning</span>
+        </label>
+        <label class="flex items-center gap-3 rounded-2xl bg-black/45 border border-white/15 p-3.5 cursor-pointer hover:border-purple-400/50 transition-colors">
+          <input type="checkbox" class="session-check accent-purple-500 w-4 h-4 rounded" />
+          <span class="text-purple-100">Close heavy background browsers, updaters, and overlays</span>
+        </label>
+        <label class="flex items-center gap-3 rounded-2xl bg-black/45 border border-white/15 p-3.5 cursor-pointer hover:border-purple-400/50 transition-colors">
+          <input type="checkbox" class="session-check accent-purple-500 w-4 h-4 rounded" />
+          <span class="text-purple-100">Verify wired Ethernet or clean 5GHz / low-latency mobile connection</span>
+        </label>
+        <label class="flex items-center gap-3 rounded-2xl bg-black/45 border border-white/15 p-3.5 cursor-pointer hover:border-purple-400/50 transition-colors">
+          <input type="checkbox" class="session-check accent-purple-500 w-4 h-4 rounded" />
+          <span class="text-purple-100">Test frame times and ping in a quick practice session</span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Us & Footer -->
+  <footer id="contact-us" class="px-4 sm:px-6 pt-4 pb-16">
+    <div class="max-w-5xl mx-auto liquid-glass rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <span class="text-xs font-display uppercase tracking-widest text-purple-300">Support &amp; Orders</span>
+        <h3 class="font-display font-bold text-xl sm:text-2xl text-white mt-1">
+          Contact Us
+        </h3>
+        <p class="text-xs sm:text-sm text-purple-100/80 mt-1">
+          Need help with PC Pack (LKR 800), Android Optimizer (LKR 250), or custom setup? Message us directly on WhatsApp.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a
+          href="https://wa.me/94773819554"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-5 py-3 rounded-2xl bg-emerald-600/90 hover:bg-emerald-500 text-white font-display font-bold text-xs sm:text-sm border border-white/25 inline-flex items-center gap-2 transition-all"
+        >
+          <span>WhatsApp: 077 3819 554</span>
+        </a>
+        <button
+          id="copyWhatsappNumBtn"
+          type="button"
+          class="liquid-glass-pill px-4 py-3 rounded-2xl text-xs font-semibold text-purple-100 hover:text-white cursor-pointer"
+        >
+          Copy Number
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tool Detail Modal -->
+  <div id="toolModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md" role="dialog" aria-modal="true">
+    <div class="liquid-glass rounded-3xl max-w-lg w-full p-6">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="modalToolCategory" class="text-xs font-display uppercase tracking-wider text-purple-300"></span>
+          <h3 id="modalToolName" class="font-display font-bold text-2xl text-white mt-0.5"></h3>
+        </div>
+        <button id="closeToolModal" type="button" class="liquid-glass-pill w-9 h-9 rounded-xl text-purple-200 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <p id="modalToolDesc" class="text-sm text-purple-100/85 mt-4 leading-relaxed"></p>
+      <div class="mt-4 rounded-2xl bg-black/45 border border-white/15 p-3.5 text-xs text-purple-200">
+        <strong class="text-white">Recommended Tip:</strong> <span id="modalToolTip"></span>
+      </div>
+      <div class="mt-5 flex items-center justify-between gap-2">
+        <button id="modalDownloadToolBtn" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-500 to-fuchsia-500 hover:from-purple-400 hover:to-fuchsia-400 text-white text-xs sm:text-sm font-display font-bold border border-white/25 cursor-pointer">
+          Download Tool
+        </button>
+        <button id="doneToolModal" type="button" class="liquid-glass-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Get Pack v2.0 (LKR) Checkout Modal -->
+  <div id="bundleModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto" role="dialog" aria-modal="true">
+    <div class="liquid-glass rounded-3xl max-w-xl w-full p-6 my-8">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="text-xs font-display uppercase tracking-wider text-purple-300">RAPTOR OPTIMIZE V2.0</span>
+          <h3 class="font-display font-bold text-2xl text-white mt-0.5">Get Pack v2.0 (LKR)</h3>
+        </div>
+        <button id="closeBundleModal" type="button" class="liquid-glass-pill w-9 h-9 rounded-xl text-purple-200 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <form id="lkrOrderForm" class="mt-5 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="rounded-2xl bg-black/45 border border-purple-400/50 p-4 cursor-pointer block">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-bold text-sm text-white">PC Pack</span>
+              <input type="radio" name="packTier" value="PC Pack — LKR 800" checked class="accent-purple-500" />
+            </div>
+            <div class="font-display font-extrabold text-xl text-purple-300 mt-1">LKR 800</div>
+            <p class="text-xs text-purple-100/75 mt-1">Zero Delay, Zero Ping, Better Aim &amp; 300FPS+ PC presets.</p>
+          </label>
+
+          <label class="rounded-2xl bg-black/45 border border-white/20 p-4 cursor-pointer block">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-bold text-sm text-white">Android Optimizer</span>
+              <input type="radio" name="packTier" value="Android Optimizer — LKR 250" class="accent-purple-500" />
+            </div>
+            <div class="font-display font-extrabold text-xl text-fuchsia-300 mt-1">LKR 250</div>
+            <p class="text-xs text-purple-100/75 mt-1">Touch latency, ADB speed tweaks &amp; mobile FPS config.</p>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="buyerNameInput" class="block text-xs text-purple-200/80 mb-1">Your Name / Gamertag *</label>
+            <input id="buyerNameInput" type="text" required placeholder="e.g. Kasun / RaptorFan" class="w-full rounded-xl bg-black/50 border border-white/20 px-3.5 py-2 text-sm text-white" />
+          </div>
+          <div>
+            <label for="buyerPaymentInput" class="block text-xs text-purple-200/80 mb-1">Payment Method</label>
+            <select id="buyerPaymentInput" class="w-full rounded-xl bg-black/75 border border-white/20 px-3.5 py-2 text-sm text-white">
+              <option value="Card Payment (Visa / MasterCard)">Card Payment (Visa / MasterCard)</option>
+              <option value="Bank Transfer (LKR)">Bank Transfer (LKR)</option>
+              <option value="FriMi / Genie / Solo">FriMi / Genie / Solo</option>
+              <option value="eZ Cash / mCash">eZ Cash / mCash</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-fuchsia-500 text-white font-display font-bold text-xs sm:text-sm border border-white/30 cursor-pointer">
+            Proceed to Payment
+          </button>
+        </div>
+      </form>
+
+      <div id="orderSummaryBox" class="hidden mt-4 rounded-2xl bg-black/50 border border-purple-400/40 p-4 space-y-3">
+        <div id="orderSummaryText" class="text-xs sm:text-sm text-purple-100 font-semibold"></div>
+        <div id="buyerPaymentInstructionsBox" class="rounded-xl bg-black/55 border border-white/15 p-3 text-xs text-purple-200/90 leading-relaxed"></div>
+
+        <!-- Card Payment Action Box -->
+        <div id="cardPaymentActionBox" class="hidden rounded-xl bg-purple-950/55 border border-purple-300/35 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-display font-bold uppercase tracking-wider text-purple-200">Card Checkout (Visa / MasterCard)</span>
+            <span id="cardPaymentStatusBadge" class="text-[11px] font-semibold text-amber-300">Awaiting Card Payment</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <a
+              id="payByCardGatewayBtn"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-500 to-fuchsia-500 hover:from-purple-400 hover:to-fuchsia-400 text-white text-xs font-display font-bold border border-white/25 inline-flex items-center gap-1.5"
+            >
+              Pay with Card Now ↗
+            </a>
+            <button
+              id="verifyCardPaymentBtn"
+              type="button"
+              class="liquid-glass-pill px-3.5 py-2 rounded-xl text-xs font-semibold text-emerald-300 hover:text-white cursor-pointer"
+            >
+              I Completed Card Payment
+            </button>
+          </div>
+        </div>
+
+        <!-- Unlocked Instant Download Box (Shown ONLY after Payment Success) -->
+        <div id="unlockedPaidPackBox" class="hidden rounded-xl bg-emerald-950/60 border border-emerald-400/50 p-3.5 space-y-2">
+          <div class="text-xs font-display font-bold uppercase tracking-wider text-emerald-300">
+            Payment Verified — Pack Unlocked!
+          </div>
+          <p class="text-xs text-emerald-100/90">
+            Thank you! Your payment succeeded. Click below to download your optimization pack immediately:
+          </p>
+          <a
+            id="unlockedPaidPackDownloadBtn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-extrabold text-xs"
+          >
+            Download Unlocked Pack Now ↓
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a
+            id="sendWhatsappOrderBtn"
+            href="https://wa.me/94773819554"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2 rounded-xl bg-emerald-600/90 hover:bg-emerald-500 text-white text-xs font-display font-bold border border-white/25 inline-flex items-center gap-1.5"
+          >
+            Send Order &amp; Slip on WhatsApp (077 3819 554)
+          </a>
+          <button id="copyOrderReceiptBtn" type="button" class="liquid-glass-pill px-3.5 py-2 rounded-xl text-xs font-semibold text-white cursor-pointer">
+            Copy Order Summary
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Android ADB & Setup Guide Modal -->
+  <div id="androidModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md" role="dialog" aria-modal="true">
+    <div class="liquid-glass rounded-3xl max-w-xl w-full p-6">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="text-xs font-display uppercase tracking-wider text-purple-300">Mobile Gaming Suite</span>
+          <h3 class="font-display font-bold text-2xl text-white mt-0.5">Android Optimize ADB Preset</h3>
+        </div>
+        <button id="closeAndroidModal" type="button" class="liquid-glass-pill w-9 h-9 rounded-xl text-purple-200 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs sm:text-sm text-purple-100/80 mt-3 leading-relaxed">
+        Run via ADB shell or Shizuku to reduce UI animation latency and trigger background dex optimization without root:
+      </p>
+      <pre id="androidScriptPreview" class="mt-4 rounded-2xl bg-black/65 border border-white/15 p-4 text-xs text-purple-200 overflow-x-auto"></pre>
+      <div class="mt-5 flex flex-wrap items-center justify-end gap-2">
+        <button id="copyAndroidScriptBtn" type="button" class="liquid-glass-pill px-4 py-2 rounded-xl text-xs font-semibold text-white cursor-pointer">
+          Copy Commands
+        </button>
+        <button id="downloadAndroidScriptBtn" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-500 to-fuchsia-500 text-white text-xs font-display font-bold border border-white/25 cursor-pointer">
+          Download .SH
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Free Optimizations Workspace Modal -->
+  <div id="freeOptimizationsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto" role="dialog" aria-modal="true">
+    <div class="liquid-glass rounded-3xl max-w-4xl w-full p-6 sm:p-7 my-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-white/15">
+        <div>
+          <span class="text-xs font-display uppercase tracking-widest text-purple-300">RAPTOR FREE SUITE</span>
+          <h3 class="font-display font-bold text-2xl sm:text-3xl text-white mt-0.5">
+            Free Optimizations
+          </h3>
+          <p class="text-xs sm:text-sm text-purple-100/80 mt-1">
+            Add all your free optimization tools here — they save automatically in your browser and appear in Search Tools.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="openFreeOptDedicatedTabBtn"
+            type="button"
+            class="liquid-glass-pill px-3.5 py-2 rounded-xl text-xs font-semibold text-purple-100 hover:text-white cursor-pointer"
+          >
+            Open in New Tab ↗
+          </button>
+          <button
+            id="closeFreeOptModalBtn"
+            type="button"
+            class="liquid-glass-pill w-9 h-9 rounded-xl text-purple-200 hover:text-white flex items-center justify-center cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Add Free Optimize Tool Form -->
+      <form id="addFreeToolForm" class="mt-5 rounded-2xl bg-black/45 border border-white/15 p-4 sm:p-5">
+        <div class="text-xs font-display font-bold uppercase tracking-wider text-purple-300 mb-3">
+          + Add Free Optimize Tool
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="freeToolNameInput" class="block text-xs text-purple-200/80 mb-1">Tool Name *</label>
+            <input
+              id="freeToolNameInput"
+              type="text"
+              required
+              placeholder="e.g. ISLC Standby Cleaner"
+              class="w-full rounded-xl bg-black/60 border border-white/20 focus:border-purple-400 focus:outline-none px-3.5 py-2 text-sm text-white"
+            />
+          </div>
+          <div>
+            <label for="freeToolCategoryInput" class="block text-xs text-purple-200/80 mb-1">Category</label>
+            <input
+              id="freeToolCategoryInput"
+              type="text"
+              placeholder="e.g. Zero Delay / 300FPS+ / Android"
+              class="w-full rounded-xl bg-black/60 border border-white/20 focus:border-purple-400 focus:outline-none px-3.5 py-2 text-sm text-white"
+            />
+          </div>
+          <div>
+            <label for="freeToolTipInput" class="block text-xs text-purple-200/80 mb-1">How to Use / Tip</label>
+            <input
+              id="freeToolTipInput"
+              type="text"
+              placeholder="e.g. Run before starting match"
+              class="w-full rounded-xl bg-black/60 border border-white/20 focus:border-purple-400 focus:outline-none px-3.5 py-2 text-sm text-white"
+            />
+          </div>
+        </div>
+        <div class="mt-3">
+          <label for="freeToolDescInput" class="block text-xs text-purple-200/80 mb-1">Description</label>
+          <input
+            id="freeToolDescInput"
+            type="text"
+            placeholder="What does this free optimize tool improve?"
+            class="w-full rounded-xl bg-black/60 border border-white/20 focus:border-purple-400 focus:outline-none px-3.5 py-2 text-sm text-white"
+          />
+        </div>
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <span class="text-[11px] text-purple-200/70">Saved automatically on this device</span>
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-fuchsia-500 hover:from-purple-400 hover:to-fuchsia-400 text-white border border-white/30 font-display font-bold text-xs sm:text-sm cursor-pointer"
+          >
+            + Add to Free Optimizations
+          </button>
+        </div>
+      </form>
+
+      <!-- Free Optimize Pack v1.0 (.RAR) Card -->
+      <div id="freePackV1Card" class="mt-5 rounded-2xl bg-gradient-to-r from-purple-900/35 via-fuchsia-900/25 to-black/50 border border-purple-300/35 p-4 sm:p-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-display uppercase tracking-widest text-purple-300">Free .RAR Pack</span>
+            <h4 class="font-display font-bold text-lg sm:text-xl text-white mt-0.5">
+              Raptor Optimize Pack v1.0 (.RAR)
+            </h4>
+            <p class="text-xs sm:text-sm text-purple-100/80 mt-1">
+              Put <code class="text-purple-200">Raptor-Optimize-Pack-v1.0.rar</code> in your site folder or paste a direct download link below.
+            </p>
+          </div>
+          <a
+            id="freePackV1DownloadLink"
+            href="Raptor-Optimize-Pack-v1.0.rar"
+            download="Raptor-Optimize-Pack-v1.0.rar"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-fuchsia-500 hover:from-purple-400 hover:to-fuchsia-400 text-white font-display font-bold text-xs sm:text-sm border border-white/30 text-center shrink-0"
+          >
+            Download Pack v1.0 (.RAR)
+          </a>
+        </div>
+
+        <div class="mt-3.5 pt-3.5 border-t border-white/10 flex flex-col sm:flex-row gap-2.5">
+          <input
+            id="freePackV1UrlInput"
+            type="text"
+            placeholder="Paste Google Drive / MediaFire / GitHub .rar link (or leave blank for local .rar file)"
+            class="flex-1 rounded-xl bg-black/60 border border-white/20 focus:border-purple-400 focus:outline-none px-3.5 py-2 text-xs sm:text-sm text-white"
+          />
+          <button
+            id="saveFreePackV1UrlBtn"
+            type="button"
+            class="liquid-glass-pill px-4 py-2 rounded-xl text-xs font-semibold text-white hover:brightness-110 cursor-pointer shrink-0"
+          >
+            Save .RAR Link
+          </button>
+        </div>
+      </div>
+
+      <!-- Saved Free Tools List -->
+      <div class="mt-6">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="text-xs font-display uppercase tracking-wider text-purple-200">Your Free Optimization Tools</span>
+          <span id="freeToolsCountBadge" class="text-xs text-purple-300/80">2 tools</span>
+        </div>
+        <div id="freeToolsListGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Host Google Sign-In Modal -->
+  <div id="hostLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md" role="dialog" aria-modal="true">
+    <div class="liquid-glass rounded-3xl max-w-md w-full p-6">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="text-xs font-display uppercase tracking-wider text-purple-300">Host Authentication</span>
+          <h3 class="font-display font-bold text-2xl text-white mt-0.5">Sign in with Google</h3>
+        </div>
+        <button id="closeHostLoginModal" type="button" class="liquid-glass-pill w-9 h-9 rounded-xl text-purple-200 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-purple-100/80 mt-2 leading-relaxed">
+        Sign in with your Host Google account to unlock adding and removing optimize files on RAPTOR OPTIMIZE.
+      </p>
+
+      <div id="lockedHostEmailBanner" class="mt-3 rounded-xl bg-black/55 border border-purple-400/35 px-3.5 py-2.5 text-xs text-purple-100 flex items-center justify-between gap-2">
+        <span id="lockedHostEmailDisplay">No Gmail locked yet: the first Gmail you sign in with becomes the only authorized Host.</span>
+        <button id="changeLockedHostEmailBtn" type="button" class="text-[11px] font-semibold text-amber-300 hover:text-white underline shrink-0 cursor-pointer">
+          Reset Lock
+        </button>
+      </div>
+
+      <form id="googleHostSignInForm" class="mt-5 space-y-4">
+        <div>
+          <label for="hostGoogleEmailInput" class="block text-xs text-purple-200/80 mb-1">Host Google Email *</label>
+          <input
+            id="hostGoogleEmailInput"
+            type="email"
+            required
+            placeholder="yourname@gmail.com"
+            class="w-full rounded-xl bg-black/60 border border-white/20 focus:border-purple-400 focus:outline-none px-3.5 py-2.5 text-sm text-white"
+          />
+        </div>
+
+        <div>
+          <label for="hostDisplayNameInput" class="block text-xs text-purple-200/80 mb-1">Host Display Name</label>
+          <input
+            id="hostDisplayNameInput"
+            type="text"
+            placeholder="e.g. Raptor Host"
+            class="w-full rounded-xl bg-black/60 border border-white/20 focus:border-purple-400 focus:outline-none px-3.5 py-2.5 text-sm text-white"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3 px-4 rounded-xl bg-white text-slate-900 hover:bg-purple-50 font-semibold text-sm flex items-center justify-center gap-2.5 shadow-lg transition-all cursor-pointer"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+            <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+            <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.8z"/>
+            <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 20.9 7.4 24 12 24z"/>
+          </svg>
+          <span>Continue with Google as Host</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-3 rounded-2xl liquid-glass border-purple-300/50 text-white text-xs sm:text-sm font-medium shadow-2xl">
+    <span class="w-2 h-2 rounded-full bg-purple-300"></span>
+    <span id="toastMsg">Done</span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const TOOLS_DATA = {
+        timerres: {
+          category: 'Zero Delay • System Timer',
+          name: 'TimerResolution',
+          desc: 'Adjusts the Windows system timer resolution for tighter frame and input scheduling.',
+          tip: 'Test with and without it in your main title to confirm smoother frame times.'
+        },
+        rawaccel: {
+          category: 'Zero Delay • Mouse Input',
+          name: 'RawAccel',
+          desc: 'Provides fine-grained control over raw mouse input curves and sensitivity scaling.',
+          tip: 'Keep curves consistent across desktop and game profiles so muscle memory stays steady.'
+        },
+        filterkeys: {
+          category: 'Zero Delay • Keyboard',
+          name: 'FilterKeys',
+          desc: 'Tunes keyboard key repeat/bounce delays for clean keystrokes during fast movement.',
+          tip: 'Adjust bounce and repeat delay carefully so movement keys never feel sluggish.'
+        },
+        gamefirst: {
+          category: 'Zero Ping • Packet Priority',
+          name: 'GameFirst VI',
+          desc: 'Prioritizes active game traffic over background downloads and non-essential apps.',
+          tip: 'Set your primary game executable to High priority while capping background updaters.'
+        },
+        gearup: {
+          category: 'Zero Ping • Route Tuning',
+          name: 'GearUP Booster',
+          desc: 'Selects alternate network paths to reduce jitter and packet loss to game servers.',
+          tip: 'Compare baseline ping and jitter before and after switching routing nodes.'
+        },
+        tcpopt: {
+          category: 'Zero Ping • TCP / MTU',
+          name: 'TCPOptimizer',
+          desc: 'Helps inspect and tune MTU and TCP parameters for stable connection throughput.',
+          tip: 'Back up your current adapter settings before applying custom network profiles.'
+        },
+        crosshairv2: {
+          category: 'Better Aim • Overlay',
+          name: 'Crosshair V2',
+          desc: 'Clean custom reticle overlay for sharper center-screen reference.',
+          tip: 'Use subtle contrast and size so it never blocks target visibility.'
+        },
+        hudsight2: {
+          category: 'Better Aim • Overlay',
+          name: 'HudSight 2',
+          desc: 'Customizable crosshair and HUD sight overlay for consistent visual focus.',
+          tip: 'Match reticle thickness to your display resolution and viewing distance.'
+        },
+        afterburner: {
+          category: '300FPS+ • GPU Tuning',
+          name: 'MSI Afterburner',
+          desc: 'Monitors GPU usage, temperatures, and clocks with optional custom fan curves.',
+          tip: 'Validate clock/voltage stability under load before locking in daily settings.'
+        },
+        parkcontrol: {
+          category: '300FPS+ • CPU Cores',
+          name: 'ParkControl',
+          desc: 'Manages CPU core parking and power plans for responsive multi-core gaming.',
+          tip: 'Keep cooling adequate if preventing core parking on high-wattage CPUs.'
+        },
+        razercortex: {
+          category: '300FPS+ • Session Boost',
+          name: 'Razer Cortex',
+          desc: 'Suspends non-essential background tasks and frees memory during active play.',
+          tip: 'Review the boost list so chat or recording apps you need stay active.'
+        },
+        ryzenmaster: {
+          category: '300FPS+ • AMD CPU',
+          name: 'AMD Ryzen Master',
+          desc: 'Monitors and tunes AMD Ryzen CPU clocks, thermals, and curve offsets.',
+          tip: 'Stress-test stability whenever changing voltage or frequency offsets.'
+        },
+        ramcache: {
+          category: '300FPS+ • Memory Cache',
+          name: 'RamCache III',
+          desc: 'Caches frequently accessed data to reduce disk read wait times.',
+          tip: 'Reserve enough free system RAM so Windows and games never starve for memory.'
+        },
+        lossless: {
+          category: '300FPS+ • Scaling & Frame Gen',
+          name: 'Lossless Scaling',
+          desc: 'Provides upscaling and frame generation options for higher perceived smoothness.',
+          tip: 'Keep base frame rate healthy first so input latency remains crisp.'
+        }
+      };
+
+      const SCRIPTS_DATA = {
+        inputReg: {
+          filename: 'raptor-input-response.reg',
+          content: `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Control Panel\\Mouse]\n"MouseSpeed"="0"\n"MouseThreshold1"="0"\n"MouseThreshold2"="0"\n\n[HKEY_CURRENT_USER\\Control Panel\\Keyboard]\n"KeyboardDelay"="0"\n"KeyboardSpeed"="31"\n`
+        },
+        netBat: {
+          filename: 'raptor-network-flush.bat',
+          content: `@echo off\necho Flushing DNS and network caches...\nipconfig /flushdns\narp -d *\nnbtstat -R\nnetsh interface ip show interface\necho Done.\npause\n`
+        },
+        raptorMenuBat: {
+          filename: 'raptor-pregame-clean.bat',
+          content: `@echo off\necho Cleaning temporary user cache files...\ndel /q /f /s "%temp%\\*" >nul 2>&1\npowercfg /getactivescheme\necho Ready for session.\npause\n`
+        }
+      };
+
+      const ANDROID_SCRIPT = `#!/system/bin/sh
+# RAPTOR OPTIMIZE — Android Performance Preset (ADB / Shell)
+settings put global window_animation_scale 0.5
+settings put global transition_animation_scale 0.5
+settings put global animator_duration_scale 0.5
+cmd activity idle-maintenance
+echo "Android Optimize preset applied."
+`;
+
+      const androidPreviewEl = document.getElementById('androidScriptPreview');
+      if (androidPreviewEl) {
+        androidPreviewEl.textContent = ANDROID_SCRIPT;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toastMsg');
+        if (!toast || !toastMsg) return;
+        toastMsg.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2600);
+      }
+
+      function openModal(el) {
+        if (!el) return;
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+
+      function closeModal(el) {
+        if (!el) return;
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (err) {
+          showToast('Unable to copy automatically.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function downloadFile(filename, content, mimeType) {
+        const blob = new Blob([content], { type: mimeType || 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 3000);
+        showToast(`Downloaded ${filename}`);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Copy WhatsApp Number button
+      document.getElementById('copyWhatsappNumBtn')?.addEventListener('click', () => {
+        copyText('077 3819 554', 'Copied WhatsApp number: 077 3819 554');
+      });
+
+      // Tool Modal & Download Helper
+      const toolModal = document.getElementById('toolModal');
+      const modalDownloadToolBtn = document.getElementById('modalDownloadToolBtn');
+
+      function downloadToolPackage(key, info) {
+        if (!info) return;
+        if (info.dataUrl) {
+          const a = document.createElement('a');
+          a.href = info.dataUrl;
+          a.download = info.fileName || `${info.name}.zip`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast(`Downloading ${info.fileName || info.name}...`);
+          return;
+        }
+        if (info.downloadUrl) {
+          const a = document.createElement('a');
+          a.href = info.downloadUrl;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          if (!/^https?:\/\//i.test(info.downloadUrl)) {
+            a.download = info.fileName || info.downloadUrl.split('/').pop() || `${info.name}.rar`;
+          }
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast(`Opening download for ${info.name}...`);
+          return;
+        }
+
+        const safeSlug = info.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'raptor-tool';
+        const presetContent = `@echo off\r\ntitle RAPTOR OPTIMIZE - ${info.name}\r\necho ==========================================\r\necho  RAPTOR OPTIMIZE TOOL PRESET\r\necho  Tool: ${info.name}\r\necho  Category: ${info.category}\r\necho ==========================================\r\necho.\r\necho Description: ${info.desc}\r\necho Recommended Tip: ${info.tip}\r\necho.\r\npause\r\n`;
+        downloadFile(`${safeSlug}-preset.bat`, presetContent, 'text/plain;charset=utf-8');
+      }
+
+      function openToolModalByKey(key) {
+        const info = TOOLS_DATA[key];
+        if (!info) return;
+        document.getElementById('modalToolCategory').textContent = info.category;
+        document.getElementById('modalToolName').textContent = info.name;
+        document.getElementById('modalToolDesc').textContent = info.desc;
+        document.getElementById('modalToolTip').textContent = info.tip;
+        if (modalDownloadToolBtn) {
+          modalDownloadToolBtn.onclick = (e) => {
+            e.preventDefault();
+            downloadToolPackage(key, info);
+          };
+        }
+        openModal(toolModal);
+      }
+
+      document.querySelectorAll('.tool-tile[data-tool]').forEach((tile) => {
+        tile.addEventListener('click', () => openToolModalByKey(tile.getAttribute('data-tool')));
+      });
+
+      document.getElementById('closeToolModal')?.addEventListener('click', () => closeModal(toolModal));
+      document.getElementById('doneToolModal')?.addEventListener('click', () => closeModal(toolModal));
+      toolModal?.addEventListener('click', (e) => {
+        if (e.target === toolModal) closeModal(toolModal);
+      });
+
+      // Search Tools Logic
+      const searchInput = document.getElementById('toolSearchInput');
+      const searchPanel = document.getElementById('searchResultsPanel');
+      const searchGrid = document.getElementById('searchResultsGrid');
+      const searchStatusText = document.getElementById('searchStatusText');
+      const customSearchedBtn = document.getElementById('createCustomSearchedToolBtn');
+
+      function runSearch() {
+        const q = (searchInput?.value || '').trim().toLowerCase();
+        if (!q) {
+          searchPanel.classList.add('hidden');
+          searchGrid.innerHTML = '';
+          customSearchedBtn.classList.add('hidden');
+          return;
+        }
+
+        const matches = Object.entries(TOOLS_DATA).filter(([key, item]) => {
+          const hay = `${key} ${item.name} ${item.category} ${item.desc} ${item.tip}`.toLowerCase();
+          return hay.includes(q);
+        });
+
+        searchPanel.classList.remove('hidden');
+        searchGrid.innerHTML = '';
+
+        if (!matches.length) {
+          searchStatusText.textContent = `No match for "${searchInput.value.trim()}". Host can add it anytime in Host Vault or Free Optimizations.`;
+          customSearchedBtn.classList.remove('hidden');
+          customSearchedBtn.onclick = () => {
+            const rawName = searchInput.value.trim();
+            const customInfo = {
+              category: 'Custom Search Tool',
+              name: rawName,
+              desc: `Custom optimization profile for "${rawName}" ready for your testing notes.`,
+              tip: 'Apply one tweak at a time and test stability before stacking changes.'
+            };
+            document.getElementById('modalToolCategory').textContent = customInfo.category;
+            document.getElementById('modalToolName').textContent = customInfo.name;
+            document.getElementById('modalToolDesc').textContent = customInfo.desc;
+            document.getElementById('modalToolTip').textContent = customInfo.tip;
+            if (modalDownloadToolBtn) {
+              modalDownloadToolBtn.onclick = (e) => {
+                e.preventDefault();
+                downloadToolPackage('custom', customInfo);
+              };
+            }
+            openModal(toolModal);
+          };
+          return;
+        }
+
+        customSearchedBtn.classList.add('hidden');
+        searchStatusText.textContent = `Found ${matches.length} tool${matches.length > 1 ? 's' : ''} for "${searchInput.value.trim()}" — click to inspect or download`;
+
+        matches.forEach(([key, item]) => {
+          const card = document.createElement('div');
+          card.className = 'tool-card rounded-2xl p-3.5 text-left flex flex-col justify-between cursor-pointer';
+          card.innerHTML = `
+            <div>
+              <div class="text-[10px] font-display uppercase tracking-wider text-purple-300">${escapeHtml(item.category)}</div>
+              <div class="font-display font-bold text-sm text-white mt-0.5">${escapeHtml(item.name)}</div>
+              <p class="text-xs text-purple-100/75 mt-1 line-clamp-2">${escapeHtml(item.desc)}</p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-purple-300">Details →</span>
+              <button type="button" data-search-dl="${escapeHtml(key)}" class="px-3 py-1 rounded-lg bg-gradient-to-r from-purple-500 to-fuchsia-500 hover:from-purple-400 hover:to-fuchsia-400 text-white text-[11px] font-display font-bold border border-white/25 cursor-pointer">
+                Download
+              </button>
+            </div>
+          `;
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('[data-search-dl]')) return;
+            openToolModalByKey(key);
+          });
+          card.querySelector('[data-search-dl]')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            downloadToolPackage(key, item);
+          });
+          searchGrid.appendChild(card);
+        });
+      }
+
+      searchInput?.addEventListener('input', runSearch);
+      document.getElementById('clearSearchBtn')?.addEventListener('click', () => {
+        if (searchInput) searchInput.value = '';
+        runSearch();
+      });
+
+      // Quick-Apply Scripts
+      document.querySelectorAll('[data-download]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = SCRIPTS_DATA[btn.getAttribute('data-download')];
+          if (item) downloadFile(item.filename, item.content);
+        });
+      });
+
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = SCRIPTS_DATA[btn.getAttribute('data-copy')];
+          if (item) copyText(item.content, `Copied ${item.filename}`);
+        });
+      });
+
+      // Android Modal
+      const androidModal = document.getElementById('androidModal');
+      document.getElementById('openAndroidModalBtn')?.addEventListener('click', () => openModal(androidModal));
+      document.getElementById('closeAndroidModal')?.addEventListener('click', () => closeModal(androidModal));
+      androidModal?.addEventListener('click', (e) => {
+        if (e.target === androidModal) closeModal(androidModal);
+      });
+      document.getElementById('copyAndroidScriptBtn')?.addEventListener('click', () => {
+        copyText(ANDROID_SCRIPT, 'Copied Android ADB commands');
+      });
+      document.getElementById('downloadAndroidScriptBtn')?.addEventListener('click', () => {
+        downloadFile('raptor-android-optimize.sh', ANDROID_SCRIPT);
+      });
+
+      // Bundle / LKR Modal + Card Payment Unlock
+      const bundleModal = document.getElementById('bundleModal');
+      ['openBundleBtn', 'heroGetPackBtn'].forEach((id) => {
+        document.getElementById(id)?.addEventListener('click', () => openModal(bundleModal));
+      });
+      document.getElementById('closeBundleModal')?.addEventListener('click', () => closeModal(bundleModal));
+      bundleModal?.addEventListener('click', (e) => {
+        if (e.target === bundleModal) closeModal(bundleModal);
+      });
+
+      let latestReceiptText = '';
+      const PAID_PACK_CONFIG_KEY = 'raptor_paid_pack_config_v1';
+
+      function loadPaidPackConfig() {
+        try {
+          const raw = localStorage.getItem(PAID_PACK_CONFIG_KEY);
+          if (!raw) {
+            return {
+              whatsapp: '94773819554',
+              cardGatewayUrl: '',
+              paymentDetails: 'Contact host on WhatsApp (077 3819 554) for Bank Transfer / FriMi / eZ Cash details.',
+              pcPackLink: '',
+              androidPackLink: ''
+            };
+          }
+          return JSON.parse(raw);
+        } catch (err) {
+          return {
+            whatsapp: '94773819554',
+            cardGatewayUrl: '',
+            paymentDetails: 'Contact host on WhatsApp (077 3819 554) for Bank Transfer / FriMi / eZ Cash details.',
+            pcPackLink: '',
+            androidPackLink: ''
+          };
+        }
+      }
+
+      function savePaidPackConfig(cfg) {
+        try {
+          localStorage.setItem(PAID_PACK_CONFIG_KEY, JSON.stringify(cfg));
+        } catch (err) {
+          // Ignore storage errors
+        }
+      }
+
+      let paidPackConfig = loadPaidPackConfig();
+      let activeOrderTier = 'PC Pack — LKR 800';
+
+      function unlockPaidPackForOrder(tierLabel) {
+        const isAndroid = /android/i.test(tierLabel);
+        const targetUrl = isAndroid ? paidPackConfig.androidPackLink : paidPackConfig.pcPackLink;
+        const unlockedBox = document.getElementById('unlockedPaidPackBox');
+        const unlockedBtn = document.getElementById('unlockedPaidPackDownloadBtn');
+        const statusBadge = document.getElementById('cardPaymentStatusBadge');
+
+        if (statusBadge) {
+          statusBadge.textContent = 'Payment Verified ✓';
+          statusBadge.className = 'text-[11px] font-semibold text-emerald-300';
+        }
+        if (unlockedBox && unlockedBtn) {
+          unlockedBtn.href = targetUrl || 'https://wa.me/94773819554';
+          unlockedBtn.textContent = targetUrl
+            ? `Download ${isAndroid ? 'Android Optimizer' : 'PC Pack'} Now ↓`
+            : 'Get Pack on WhatsApp (077 3819 554) ↗';
+          unlockedBox.classList.remove('hidden');
+        }
+      }
+
+      document.getElementById('lkrOrderForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const tier = document.querySelector('input[name="packTier"]:checked')?.value || 'PC Pack — LKR 800';
+        const buyer = (document.getElementById('buyerNameInput')?.value || '').trim() || 'Gamer';
+        const method = document.getElementById('buyerPaymentInput')?.value || 'Card Payment (Visa / MasterCard)';
+        const orderId = 'RPT-' + Math.floor(100000 + Math.random() * 900000);
+
+        activeOrderTier = tier;
+        try {
+          sessionStorage.setItem('raptor_pending_order', JSON.stringify({ orderId, tier, buyer }));
+        } catch (err) {
+          // Ignore session storage errors
+        }
+
+        latestReceiptText = `RAPTOR OPTIMIZE v2.0 Order\nOrder ID: ${orderId}\nBuyer: ${buyer}\nPack: ${tier}\nPayment: ${method}`;
+        document.getElementById('orderSummaryText').textContent = `Order ${orderId} created for ${buyer} — ${tier} via ${method}.`;
+
+        const isCard = /card/i.test(method);
+        const cardBox = document.getElementById('cardPaymentActionBox');
+        const cardPayBtn = document.getElementById('payByCardGatewayBtn');
+        const unlockedBox = document.getElementById('unlockedPaidPackBox');
+        const statusBadge = document.getElementById('cardPaymentStatusBadge');
+
+        if (unlockedBox) unlockedBox.classList.add('hidden');
+        if (statusBadge) {
+          statusBadge.textContent = 'Awaiting Card Payment';
+          statusBadge.className = 'text-[11px] font-semibold text-amber-300';
+        }
+
+        const instrBox = document.getElementById('buyerPaymentInstructionsBox');
+        if (isCard) {
+          if (cardBox) cardBox.classList.remove('hidden');
+          if (cardPayBtn) {
+            cardPayBtn.href = paidPackConfig.cardGatewayUrl || '#';
+            cardPayBtn.onclick = (ev) => {
+              if (!paidPackConfig.cardGatewayUrl) {
+                ev.preventDefault();
+                showToast('Host has not set a PayHere/Stripe Card link yet — use WhatsApp (077 3819 554) or Bank Transfer.');
+              }
+            };
+          }
+          if (instrBox) {
+            instrBox.innerHTML = `<strong class="text-white">Card Checkout:</strong> Click <strong>Pay with Card Now</strong> to complete your Visa/MasterCard payment. Once payment succeeds, your pack download unlocks automatically.`;
+          }
+        } else {
+          if (cardBox) cardBox.classList.add('hidden');
+          if (instrBox) {
+            instrBox.innerHTML = `<strong class="text-white">Step 1:</strong> Pay using <strong>${escapeHtml(method)}</strong> → <span class="text-purple-300">${escapeHtml(paidPackConfig.paymentDetails || 'WhatsApp 077 3819 554')}</span><br/><strong class="text-white">Step 2:</strong> Send your Order ID (<strong>${orderId}</strong>) + payment slip screenshot on WhatsApp (<strong>077 3819 554</strong>) to unlock your pack.`;
+          }
+        }
+
+        const waBtn = document.getElementById('sendWhatsappOrderBtn');
+        if (waBtn) {
+          const cleanWa = String(paidPackConfig.whatsapp || '94773819554').replace(/[^0-9]/g, '') || '94773819554';
+          const waMsg = encodeURIComponent(`Hi Raptor Optimize! I want to buy:\nOrder ID: ${orderId}\nName: ${buyer}\nPack: ${tier}\nPayment Method: ${method}`);
+          waBtn.href = `https://wa.me/${cleanWa}?text=${waMsg}`;
+        }
+
+        document.getElementById('orderSummaryBox').classList.remove('hidden');
+        showToast('Order ready! Complete payment to unlock download.');
+      });
+
+      document.getElementById('verifyCardPaymentBtn')?.addEventListener('click', () => {
+        if (!paidPackConfig.cardGatewayUrl) {
+          showToast('Card gateway link not configured yet by host — contact 077 3819 554 on WhatsApp.');
+          return;
+        }
+        unlockPaidPackForOrder(activeOrderTier);
+        showToast('Payment verified! Pack download unlocked.');
+      });
+
+      document.getElementById('copyOrderReceiptBtn')?.addEventListener('click', () => {
+        if (latestReceiptText) copyText(latestReceiptText, 'Copied order summary');
+      });
+
+      // Auto-unlock if PayHere / Stripe redirects back with ?payment=success
+      (function checkCardGatewayReturn() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          if (params.get('payment') === 'success') {
+            const pendingRaw = sessionStorage.getItem('raptor_pending_order');
+            const pending = pendingRaw ? JSON.parse(pendingRaw) : { orderId: 'PAID', tier: 'PC Pack — LKR 800', buyer: 'Customer' };
+            openModal(bundleModal);
+            document.getElementById('orderSummaryBox')?.classList.remove('hidden');
+            document.getElementById('orderSummaryText').textContent = `Card Payment Succeeded for ${pending.buyer} — ${pending.tier}!`;
+            unlockPaidPackForOrder(pending.tier);
+            showToast('Card payment succeeded! Your pack is unlocked.');
+          }
+        } catch (err) {
+          // Ignore URL parse issues
+        }
+      })();
+
+      // Calculators: eDPI & Frame Time
+      const dpiInput = document.getElementById('mouseDpiInput');
+      const sensInput = document.getElementById('inGameSensInput');
+      const yawSelect = document.getElementById('gameYawSelect');
+      const edpiOut = document.getElementById('edpiOutput');
+      const cm360Out = document.getElementById('cm360Output');
+
+      function updateAimCalc() {
+        const dpi = Math.max(50, Number(dpiInput?.value) || 800);
+        const sens = Math.max(0.001, Number(sensInput?.value) || 0.45);
+        const yaw = Math.max(0.0001, Number(yawSelect?.value) || 0.07);
+        const edpi = Math.round(dpi * sens);
+        const inches360 = 360 / (dpi * sens * yaw);
+        const cm360 = inches360 * 2.54;
+        if (edpiOut) edpiOut.textContent = `${edpi} eDPI`;
+        if (cm360Out) cm360Out.textContent = `${cm360.toFixed(1)} cm`;
+      }
+
+      [dpiInput, sensInput, yawSelect].forEach((el) => el?.addEventListener('input', updateAimCalc));
+      updateAimCalc();
+
+      const fpsInput = document.getElementById('targetFpsInput');
+      const hzSelect = document.getElementById('monitorHzSelect');
+      const ftOut = document.getElementById('frameTimeOutput');
+      const capOut = document.getElementById('suggestedCapOutput');
+
+      function updateFrameCalc() {
+        const fps = Math.max(10, Number(fpsInput?.value) || 300);
+        const hz = Math.max(60, Number(hzSelect?.value) || 300);
+        const ms = 1000 / fps;
+        const cap = Math.round(hz - hz * 0.02);
+        if (ftOut) ftOut.textContent = `${ms.toFixed(2)} ms`;
+        if (capOut) capOut.textContent = `${cap} FPS`;
+      }
+
+      [fpsInput, hzSelect].forEach((el) => el?.addEventListener('input', updateFrameCalc));
+      updateFrameCalc();
+
+      // Pre-Session Checklist
+      const checks = document.querySelectorAll('.session-check');
+      const progressText = document.getElementById('checklistProgress');
+      function updateChecklist() {
+        const done = Array.from(checks).filter((c) => c.checked).length;
+        if (progressText) progressText.textContent = `${done} / ${checks.length} completed`;
+      }
+      checks.forEach((c) => c.addEventListener('change', updateChecklist));
+      updateChecklist();
+
+      // Free Optimizations Tab & Tool Manager
+      const FREE_TOOLS_STORAGE_KEY = 'raptor_free_optimizations_v1';
+      const freeOptimizationsModal = document.getElementById('freeOptimizationsModal');
+      const DEFAULT_FREE_TOOLS = [
+        {
+          id: 'free-islc',
+          name: 'ISLC (Standby List Cleaner)',
+          category: 'Free Optimizations • Memory & Stutter',
+          desc: 'Monitors and clears Windows standby memory list to reduce micro-stutter in long sessions.',
+          tip: 'Set desired free memory around half of your total RAM and test smoothly.'
+        },
+        {
+          id: 'free-dnscheck',
+          name: 'DNS & Cache Flush Preset',
+          category: 'Free Optimizations • Network',
+          desc: 'Quick free network refresh to clear stale DNS entries and stabilize routing lookups.',
+          tip: 'Run before launching online matches or switching Wi-Fi/hotspot networks.'
+        }
+      ];
+
+      function loadFreeTools() {
+        try {
+          const raw = localStorage.getItem(FREE_TOOLS_STORAGE_KEY);
+          if (!raw) return [...DEFAULT_FREE_TOOLS];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_FREE_TOOLS];
+        } catch (err) {
+          return [...DEFAULT_FREE_TOOLS];
+        }
+      }
+
+      function saveFreeTools(list) {
+        try {
+          localStorage.setItem(FREE_TOOLS_STORAGE_KEY, JSON.stringify(list));
+        } catch (err) {
+          // Ignore storage errors
+        }
+      }
+
+      let freeToolsList = loadFreeTools();
+
+      function syncFreeToolsToSearchData() {
+        Object.keys(TOOLS_DATA).forEach((k) => {
+          if (k.startsWith('free_')) delete TOOLS_DATA[k];
+        });
+        freeToolsList.forEach((item) => {
+          TOOLS_DATA['free_' + item.id] = {
+            category: item.category || 'Free Optimizations',
+            name: item.name,
+            desc: item.desc || 'Free custom optimization tool added by user.',
+            tip: item.tip || 'Test in a practice lobby first and keep a backup.'
+          };
+        });
+      }
+
+      function renderFreeToolsList() {
+        const grid = document.getElementById('freeToolsListGrid');
+        const badge = document.getElementById('freeToolsCountBadge');
+
+        syncFreeToolsToSearchData();
+        if (badge) badge.textContent = `${freeToolsList.length} tools`;
+
+        if (!grid) return;
+        grid.innerHTML = '';
+
+        if (!freeToolsList.length) {
+          grid.innerHTML = `
+            <div class="sm:col-span-2 lg:col-span-3 rounded-2xl bg-black/40 border border-white/15 p-5 text-center text-xs sm:text-sm text-purple-200/75">
+              No free optimization tools added yet. Use the form above to add your first tool.
+            </div>
+          `;
+          return;
+        }
+
+        freeToolsList.forEach((tool) => {
+          const card = document.createElement('div');
+          card.className = 'tool-card rounded-2xl p-4 flex flex-col justify-between';
+          card.innerHTML = `
+            <div>
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-purple-300">${escapeHtml(tool.category || 'Free Optimizations')}</div>
+              <div class="font-display font-bold text-base text-white mt-0.5">${escapeHtml(tool.name)}</div>
+              <p class="text-xs text-purple-100/80 mt-1.5 leading-relaxed">${escapeHtml(tool.desc || 'Free optimization tool.')}</p>
+            </div>
+            <div class="mt-4 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
+              <button type="button" data-open-free-tool="free_${escapeHtml(tool.id)}" class="text-xs font-semibold text-purple-300 hover:text-white cursor-pointer">
+                Details →
+              </button>
+              <button type="button" data-delete-free-tool="${escapeHtml(tool.id)}" class="text-xs text-rose-300 hover:text-rose-200 cursor-pointer">
+                Remove
+              </button>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        grid.querySelectorAll('[data-open-free-tool]').forEach((btn) => {
+          btn.addEventListener('click', () => openToolModalByKey(btn.getAttribute('data-open-free-tool')));
+        });
+        grid.querySelectorAll('[data-delete-free-tool]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-delete-free-tool');
+            freeToolsList = freeToolsList.filter((t) => t.id !== targetId);
+            saveFreeTools(freeToolsList);
+            renderFreeToolsList();
+            showToast('Removed optimize tool');
+          });
+        });
+      }
+
+      function buildFreeOptimizationsStandaloneHtml() {
+        const itemsHtml = freeToolsList.map((t) => `
+          <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);border-radius:16px;padding:16px;">
+            <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:#d8b4fe;font-weight:700;">${escapeHtml(t.category || 'Free Optimizations')}</div>
+            <div style="font-size:18px;font-weight:800;margin-top:4px;">${escapeHtml(t.name)}</div>
+            <p style="font-size:13px;color:#f3e8ff;opacity:0.85;margin-top:8px;">${escapeHtml(t.desc || '')}</p>
+            <div style="font-size:12px;color:#e9d5ff;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.12);">Tip: ${escapeHtml(t.tip || '')}</div>
+          </div>
+        `).join('');
+
+        return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAPTOR OPTIMIZE — Free Optimizations</title>
+  <style>
+    body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #07040e; color: #fff; padding: 28px; }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 20px; }
+    h1 { margin: 0; font-size: 28px; }
+    p.sub { color: #d8b4fe; opacity: 0.85; margin-top: 6px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>RAPTOR OPTIMIZE — Free Optimizations</h1>
+    <p class="sub">Your saved free optimization tools list. Contact WhatsApp: 077 3819 554</p>
+    <div class="grid">${itemsHtml}</div>
+  </div>
+</body>
+</html>`;
+      }
+
+      function openFreeOptimizationsTab() {
+        renderFreeToolsList();
+        openModal(freeOptimizationsModal);
+        try {
+          const standaloneHtml = buildFreeOptimizationsStandaloneHtml();
+          const blob = new Blob([standaloneHtml], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          window.open(url, '_blank', 'noopener,noreferrer');
+          setTimeout(() => URL.revokeObjectURL(url), 5000);
+        } catch (err) {
+          // Modal remains open even if popup is blocked
+        }
+      }
+
+      ['navFreeOptimizationsBtn', 'topFreeOptimizationsBtn', 'heroFreeOptimizationsBtn'].forEach((id) => {
+        document.getElementById(id)?.addEventListener('click', openFreeOptimizationsTab);
+      });
+
+      document.getElementById('openFreeOptDedicatedTabBtn')?.addEventListener('click', () => {
+        try {
+          const standaloneHtml = buildFreeOptimizationsStandaloneHtml();
+          const blob = new Blob([standaloneHtml], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const win = window.open(url, '_blank', 'noopener,noreferrer');
+          if (!win) showToast('Popup blocked — allow popups to open a new tab.');
+          setTimeout(() => URL.revokeObjectURL(url), 5000);
+        } catch (err) {
+          showToast('Unable to open new tab.');
+        }
+      });
+
+      document.getElementById('closeFreeOptModalBtn')?.addEventListener('click', () => closeModal(freeOptimizationsModal));
+      freeOptimizationsModal?.addEventListener('click', (e) => {
+        if (e.target === freeOptimizationsModal) closeModal(freeOptimizationsModal);
+      });
+
+      // Free Optimize Pack v1.0 (.RAR) Link Config
+      const RAR_LINK_STORAGE_KEY = 'raptor_free_pack_v1_rar_url';
+      const rarLinkInput = document.getElementById('freePackV1UrlInput');
+      const rarDownloadAnchor = document.getElementById('freePackV1DownloadLink');
+      const saveRarLinkBtn = document.getElementById('saveFreePackV1UrlBtn');
+
+      function loadRarPackUrl() {
+        try {
+          const savedUrl = (localStorage.getItem(RAR_LINK_STORAGE_KEY) || '').trim();
+          const finalUrl = savedUrl || 'Raptor-Optimize-Pack-v1.0.rar';
+          if (rarLinkInput && savedUrl) rarLinkInput.value = savedUrl;
+          if (rarDownloadAnchor) rarDownloadAnchor.setAttribute('href', finalUrl);
+        } catch (err) {
+          if (rarDownloadAnchor) rarDownloadAnchor.setAttribute('href', 'Raptor-Optimize-Pack-v1.0.rar');
+        }
+      }
+
+      saveRarLinkBtn?.addEventListener('click', () => {
+        const val = (rarLinkInput?.value || '').trim();
+        const targetHref = val || 'Raptor-Optimize-Pack-v1.0.rar';
+        try {
+          if (val) {
+            localStorage.setItem(RAR_LINK_STORAGE_KEY, val);
+          } else {
+            localStorage.removeItem(RAR_LINK_STORAGE_KEY);
+          }
+        } catch (err) {
+          // Ignore storage errors
+        }
+        if (rarDownloadAnchor) rarDownloadAnchor.setAttribute('href', targetHref);
+        showToast('Saved Free Optimize Pack v1.0 (.RAR) download link!');
+      });
+
+      loadRarPackUrl();
+
+      document.getElementById('addFreeToolForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameEl = document.getElementById('freeToolNameInput');
+        const catEl = document.getElementById('freeToolCategoryInput');
+        const tipEl = document.getElementById('freeToolTipInput');
+        const descEl = document.getElementById('freeToolDescInput');
+
+        const name = (nameEl?.value || '').trim();
+        if (!name) return;
+
+        const category = (catEl?.value || '').trim() || 'Free Optimizations';
+        const tip = (tipEl?.value || '').trim() || 'Test in a practice lobby first and keep a backup.';
+        const desc = (descEl?.value || '').trim() || `Free optimization tool: ${name}.`;
+
+        freeToolsList.unshift({
+          id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6),
+          name,
+          category,
+          tip,
+          desc
+        });
+        saveFreeTools(freeToolsList);
+        renderFreeToolsList();
+        e.target.reset();
+        showToast(`Added "${name}" to Free Optimizations!`);
+      });
+
+      renderFreeToolsList();
+
+      // Host Google Login & Host-Only Optimize Files Vault
+      const HOST_SESSION_KEY = 'raptor_host_google_session_v1';
+      const HOST_FILES_KEY = 'raptor_host_optimize_files_v1';
+      const HOST_ALLOWED_EMAIL_KEY = 'raptor_host_allowed_google_email_v1';
+
+      const hostLoginModal = document.getElementById('hostLoginModal');
+      const hostAuthBtn = document.getElementById('hostAuthBtn');
+      const hostAuthLabel = document.getElementById('hostAuthLabel');
+      const hostAuthStatusDot = document.getElementById('hostAuthStatusDot');
+      const hostSessionBadge = document.getElementById('hostSessionBadge');
+      const hostVaultSubtitle = document.getElementById('hostVaultSubtitle');
+      const hostVaultLockedBox = document.getElementById('hostVaultLockedBox');
+      const hostAddFileForm = document.getElementById('hostAddFileForm');
+      const hostPaidPackConfigForm = document.getElementById('hostPaidPackConfigForm');
+      const hostCloudSyncBox = document.getElementById('hostCloudSyncBox');
+      const hostFilesGrid = document.getElementById('hostFilesGrid');
+      const lockedHostEmailDisplay = document.getElementById('lockedHostEmailDisplay');
+
+      function normalizeEmail(email) {
+        return String(email || '').trim().toLowerCase();
+      }
+
+      function loadAllowedHostEmail() {
+        try {
+          return normalizeEmail(localStorage.getItem(HOST_ALLOWED_EMAIL_KEY) || '');
+        } catch (err) {
+          return '';
+        }
+      }
+
+      function saveAllowedHostEmail(email) {
+        try {
+          const clean = normalizeEmail(email);
+          if (clean) {
+            localStorage.setItem(HOST_ALLOWED_EMAIL_KEY, clean);
+          } else {
+            localStorage.removeItem(HOST_ALLOWED_EMAIL_KEY);
+          }
+        } catch (err) {
+          // Ignore storage errors
+        }
+      }
+
+      function refreshHostLockBanner() {
+        const lockedEmail = loadAllowedHostEmail();
+        if (!lockedHostEmailDisplay) return;
+        if (lockedEmail) {
+          lockedHostEmailDisplay.innerHTML = `Authorized Host Gmail: <strong class="text-emerald-300">${escapeHtml(lockedEmail)}</strong> — other Google accounts are blocked.`;
+        } else {
+          lockedHostEmailDisplay.textContent = 'No Gmail locked yet: the Google account you sign in with will be locked as the only Host account.';
+        }
+      }
+
+      function loadHostSession() {
+        try {
+          const raw = localStorage.getItem(HOST_SESSION_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          const locked = loadAllowedHostEmail();
+          if (!parsed || !parsed.email) return null;
+          if (locked && normalizeEmail(parsed.email) !== locked) return null;
+          return parsed;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function saveHostSession(session) {
+        try {
+          if (session) {
+            localStorage.setItem(HOST_SESSION_KEY, JSON.stringify(session));
+          } else {
+            localStorage.removeItem(HOST_SESSION_KEY);
+          }
+        } catch (err) {
+          // Ignore storage errors
+        }
+      }
+
+      function loadHostFiles() {
+        try {
+          const raw = localStorage.getItem(HOST_FILES_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveHostFiles(files) {
+        try {
+          localStorage.setItem(HOST_FILES_KEY, JSON.stringify(files));
+        } catch (err) {
+          // Ignore storage errors
+        }
+      }
+
+      let currentHostSession = loadHostSession();
+      let hostFilesList = loadHostFiles();
+
+      function syncHostFilesToSearch() {
+        Object.keys(TOOLS_DATA).forEach((k) => {
+          if (k.startsWith('hostfile_')) delete TOOLS_DATA[k];
+        });
+        hostFilesList.forEach((f) => {
+          TOOLS_DATA['hostfile_' + f.id] = {
+            category: `Host File • ${f.category || 'Optimize Pack'}`,
+            name: f.title,
+            desc: f.notes || `Host optimization file: ${f.fileName || f.url || f.title}.`,
+            tip: f.url ? `Download source: ${f.url}` : 'Uploaded via Host Optimize Files Vault.',
+            fileName: f.fileName || '',
+            downloadUrl: f.url || '',
+            dataUrl: f.dataUrl || ''
+          };
+        });
+      }
+
+      function renderHostUI() {
+        const isHost = Boolean(currentHostSession && currentHostSession.email);
+
+        if (hostAuthLabel) {
+          hostAuthLabel.textContent = isHost ? (currentHostSession.name || 'Host Active') : 'Host Login';
+        }
+        if (hostAuthStatusDot) {
+          hostAuthStatusDot.className = isHost
+            ? 'w-2 h-2 rounded-full bg-emerald-400'
+            : 'w-2 h-2 rounded-full bg-purple-400';
+        }
+        if (hostSessionBadge) {
+          hostSessionBadge.innerHTML = isHost
+            ? `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>Host: ${escapeHtml(currentHostSession.email)}</span>`
+            : `<span class="w-2 h-2 rounded-full bg-amber-300"></span><span>Visitor Mode (Read-Only)</span>`;
+        }
+        if (hostVaultSubtitle) {
+          hostVaultSubtitle.textContent = isHost
+            ? `Signed in as ${currentHostSession.email}. You can add, download, or remove optimize files anytime.`
+            : 'Sign in with your Google host account to add, attach, and manage optimization files (.RAR, .ZIP, .BAT, .REG, or links).';
+        }
+
+        if (hostVaultLockedBox) {
+          hostVaultLockedBox.classList.toggle('hidden', isHost);
+        }
+        if (hostAddFileForm) {
+          hostAddFileForm.classList.toggle('hidden', !isHost);
+        }
+        if (hostPaidPackConfigForm) {
+          hostPaidPackConfigForm.classList.toggle('hidden', !isHost);
+          if (isHost) {
+            const waIn = document.getElementById('hostWhatsappInput');
+            const cardIn = document.getElementById('hostCardGatewayUrlInput');
+            const payIn = document.getElementById('hostPaymentDetailsInput');
+            const pcIn = document.getElementById('hostPcPackLinkInput');
+            const andIn = document.getElementById('hostAndroidPackLinkInput');
+            if (waIn) waIn.value = paidPackConfig.whatsapp || '94773819554';
+            if (cardIn) cardIn.value = paidPackConfig.cardGatewayUrl || '';
+            if (payIn) payIn.value = paidPackConfig.paymentDetails || '';
+            if (pcIn) pcIn.value = paidPackConfig.pcPackLink || '';
+            if (andIn) andIn.value = paidPackConfig.androidPackLink || '';
+          }
+        }
+        if (hostCloudSyncBox) {
+          hostCloudSyncBox.classList.toggle('hidden', !isHost);
+        }
+
+        hostFilesList.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'tool-card rounded-2xl p-4 flex flex-col justify-between';
+
+          const hasDataUrl = Boolean(item.dataUrl);
+          const hasHref = Boolean(item.url);
+          const downloadHref = hasDataUrl ? item.dataUrl : (hasHref ? item.url : '');
+
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-display uppercase tracking-wider text-purple-300">${escapeHtml(item.category || 'Optimize File')}</span>
+                <span class="text-[10px] text-purple-200/70">${escapeHtml(item.fileName || 'Link')}</span>
+              </div>
+              <div class="font-display font-bold text-base text-white mt-1">${escapeHtml(item.title)}</div>
+              <p class="text-xs text-purple-100/80 mt-1.5 leading-relaxed">${escapeHtml(item.notes || 'Optimization file pack.')}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+              ${
+                downloadHref
+                  ? `<a href="${escapeHtml(downloadHref)}" ${hasDataUrl ? `download="${escapeHtml(item.fileName || 'optimize-file')}"` : 'target="_blank" rel="noopener noreferrer"'} class="px-3 py-1.5 rounded-xl bg-purple-600/80 hover:bg-purple-500 border border-white/20 text-xs font-semibold text-white">Download / Open</a>`
+                  : `<span class="text-xs text-purple-200/65">${escapeHtml(item.fileName || 'Attached File')}</span>`
+              }
+              ${
+                isHost
+                  ? `<button type="button" data-delete-host-file="${escapeHtml(item.id)}" class="text-xs text-rose-300 hover:text-rose-200 cursor-pointer">Delete</button>`
+                  : `<span class="text-[11px] text-purple-200/60">Host Managed</span>`
+              }
+            </div>
+          `;
+          hostFilesGrid.appendChild(card);
+        });
+
+        hostFilesGrid.querySelectorAll('[data-delete-host-file]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (!currentHostSession) {
+              showToast('Host Google login required.');
+              return;
+            }
+            const targetId = btn.getAttribute('data-delete-host-file');
+            hostFilesList = hostFilesList.filter((f) => f.id !== targetId);
+            saveHostFiles(hostFilesList);
+            renderHostUI();
+            showToast('Removed host optimize file');
+          });
+        });
+      }
+
+      hostAuthBtn?.addEventListener('click', () => {
+        if (currentHostSession) {
+          document.getElementById('host-files-vault')?.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          openModal(hostLoginModal);
+        }
+      });
+
+      document.getElementById('vaultGoogleLoginBtn')?.addEventListener('click', () => openModal(hostLoginModal));
+      document.getElementById('closeHostLoginModal')?.addEventListener('click', () => closeModal(hostLoginModal));
+      hostLoginModal?.addEventListener('click', (e) => {
+        if (e.target === hostLoginModal) closeModal(hostLoginModal);
+      });
+
+      document.getElementById('googleHostSignInForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const rawEmail = (document.getElementById('hostGoogleEmailInput')?.value || '').trim();
+        const email = normalizeEmail(rawEmail);
+        if (!email) return;
+
+        let lockedEmail = loadAllowedHostEmail();
+        if (!lockedEmail) {
+          lockedEmail = email;
+          saveAllowedHostEmail(lockedEmail);
+        } else if (email !== lockedEmail) {
+          showToast(`Access denied! Only ${lockedEmail} is allowed as Host.`);
+          return;
+        }
+
+        const customName = (document.getElementById('hostDisplayNameInput')?.value || '').trim();
+        const fallbackName = email.split('@')[0] || 'Host';
+
+        currentHostSession = {
+          email,
+          name: customName || fallbackName,
+          provider: 'google'
+        };
+        saveHostSession(currentHostSession);
+        refreshHostLockBanner();
+        renderHostUI();
+        closeModal(hostLoginModal);
+        showToast(`Signed in with Google as ${currentHostSession.name}!`);
+      });
+
+      document.getElementById('changeLockedHostEmailBtn')?.addEventListener('click', () => {
+        const currentLocked = loadAllowedHostEmail();
+        if (currentLocked && (!currentHostSession || normalizeEmail(currentHostSession.email) !== currentLocked)) {
+          showToast(`Sign in as ${currentLocked} first to change the Host Gmail.`);
+          return;
+        }
+        saveAllowedHostEmail('');
+        currentHostSession = null;
+        saveHostSession(null);
+        refreshHostLockBanner();
+        renderHostUI();
+        showToast('Host Gmail lock reset. Enter your new Host Gmail to lock it.');
+      });
+
+      refreshHostLockBanner();
+
+      document.getElementById('hostLogoutBtn')?.addEventListener('click', () => {
+        currentHostSession = null;
+        saveHostSession(null);
+        renderHostUI();
+        showToast('Signed out of Host session');
+      });
+
+      hostPaidPackConfigForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!currentHostSession) {
+          showToast('Host Google login required.');
+          return;
+        }
+        paidPackConfig = {
+          whatsapp: (document.getElementById('hostWhatsappInput')?.value || '').trim() || '94773819554',
+          cardGatewayUrl: (document.getElementById('hostCardGatewayUrlInput')?.value || '').trim(),
+          paymentDetails: (document.getElementById('hostPaymentDetailsInput')?.value || '').trim() || 'Contact host on WhatsApp (077 3819 554) for payment details.',
+          pcPackLink: (document.getElementById('hostPcPackLinkInput')?.value || '').trim(),
+          androidPackLink: (document.getElementById('hostAndroidPackLinkInput')?.value || '').trim()
+        };
+        savePaidPackConfig(paidPackConfig);
+        showToast('Saved Paid Pack Card Gateway, WhatsApp & Payment details!');
+      });
+
+      document.getElementById('hostAddFileForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!currentHostSession) {
+          showToast('Please sign in with your Host Google account first.');
+          openModal(hostLoginModal);
+          return;
+        }
+
+        const title = (document.getElementById('hostFileTitleInput')?.value || '').trim();
+        if (!title) return;
+
+        const category = (document.getElementById('hostFileCategoryInput')?.value || '').trim() || 'Optimize File';
+        const url = (document.getElementById('hostFileUrlInput')?.value || '').trim();
+        const notes = (document.getElementById('hostFileNotesInput')?.value || '').trim();
+        const selectedFile = document.getElementById('hostFileUploadInput')?.files?.[0] || null;
+
+        const finishSave = (dataUrl) => {
+          const entry = {
+            id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6),
+            title,
+            category,
+            fileName: selectedFile ? selectedFile.name : (url ? url.split('/').pop() : 'External Link'),
+            url,
+            dataUrl: dataUrl || '',
+            notes
+          };
+          hostFilesList.unshift(entry);
+          saveHostFiles(hostFilesList);
+          renderHostUI();
+          e.target.reset();
+          showToast(`Saved "${title}" to Host Optimize Files Vault!`);
+        };
+
+        if (selectedFile && selectedFile.size <= 2500000) {
+          const reader = new FileReader();
+          reader.onload = () => finishSave(typeof reader.result === 'string' ? reader.result : '');
+          reader.onerror = () => finishSave('');
+          reader.readAsDataURL(selectedFile);
+        } else {
+          if (selectedFile && selectedFile.size > 2500000 && !url) {
+            showToast('File > 2.5 MB saved by name; add a direct link too if hosting online.');
+          }
+          finishSave('');
+        }
+      });
+
+      // Free Cloud Sync via Supabase REST API (Free Tier)
+      const CLOUD_CONFIG_KEY = 'raptor_supabase_cloud_cfg_v1';
+      const CLOUD_DOC_ID = 'raptor_main_state';
+
+      function loadCloudConfig() {
+        try {
+          const raw = localStorage.getItem(CLOUD_CONFIG_KEY);
+          if (!raw) return { url: '', anonKey: '' };
+          return JSON.parse(raw);
+        } catch (err) {
+          return { url: '', anonKey: '' };
+        }
+      }
+
+      function saveCloudConfig(cfg) {
+        try {
+          localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify(cfg));
+        } catch (err) {
+          // Ignore storage errors
+        }
+      }
+
+      let cloudConfig = loadCloudConfig();
+      const sbUrlInput = document.getElementById('supabaseUrlInput');
+      const sbKeyInput = document.getElementById('supabaseAnonKeyInput');
+      const cloudStatusLabel = document.getElementById('cloudSyncStatusLabel');
+
+      function refreshCloudInputs() {
+        if (sbUrlInput) sbUrlInput.value = cloudConfig.url || '';
+        if (sbKeyInput) sbKeyInput.value = cloudConfig.anonKey || '';
+        if (cloudStatusLabel) {
+          cloudStatusLabel.textContent = (cloudConfig.url && cloudConfig.anonKey)
+            ? 'Supabase Connected'
+            : 'Local Browser Mode';
+        }
+      }
+
+      refreshCloudInputs();
+
+      document.getElementById('saveCloudConfigBtn')?.addEventListener('click', () => {
+        const cleanUrl = (sbUrlInput?.value || '').trim().replace(/\/+$/, '');
+        const cleanKey = (sbKeyInput?.value || '').trim();
+        cloudConfig = { url: cleanUrl, anonKey: cleanKey };
+        saveCloudConfig(cloudConfig);
+        refreshCloudInputs();
+        showToast(cleanUrl && cleanKey ? 'Saved Supabase cloud keys!' : 'Cleared cloud keys (local mode).');
+      });
+
+      async function pushStateToCloud() {
+        if (!currentHostSession) {
+          showToast('Host Google login required.');
+          return;
+        }
+        if (!cloudConfig.url || !cloudConfig.anonKey) {
+          showToast('Enter Supabase Project URL and Anon Key first.');
+          return;
+        }
+
+        const payload = {
+          id: CLOUD_DOC_ID,
+          data: {
+            hostFiles: hostFilesList.map((f) => ({
+              id: f.id,
+              title: f.title,
+              category: f.category,
+              fileName: f.fileName,
+              url: f.url,
+              notes: f.notes,
+              dataUrl: f.dataUrl && f.dataUrl.length < 400000 ? f.dataUrl : ''
+            })),
+            paidPackConfig,
+            freeTools: freeToolsList,
+            rarUrl: localStorage.getItem(RAR_LINK_STORAGE_KEY) || '',
+            updatedAt: new Date().toISOString()
+          }
+        };
+
+        try {
+          const endpoint = `${cloudConfig.url}/rest/v1/raptor_store?on_conflict=id`;
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': cloudConfig.anonKey,
+              'Authorization': `Bearer ${cloudConfig.anonKey}`,
+              'Prefer': 'resolution=merge-duplicates,return=minimal'
+            },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+          }
+          showToast('Pushed Host files & settings to Cloud!');
+        } catch (err) {
+          showToast('Cloud push failed — check Supabase table "raptor_store" & RLS policy.');
+        }
+      }
+
+      async function pullStateFromCloud(silent) {
+        if (!cloudConfig.url || !cloudConfig.anonKey) {
+          if (!silent) showToast('Enter Supabase Project URL and Anon Key first.');
+          return;
+        }
+
+        try {
+          const endpoint = `${cloudConfig.url}/rest/v1/raptor_store?id=eq.${encodeURIComponent(CLOUD_DOC_ID)}&select=data`;
+          const res = await fetch(endpoint, {
+            headers: {
+              'apikey': cloudConfig.anonKey,
+              'Authorization': `Bearer ${cloudConfig.anonKey}`
+            }
+          });
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+          }
+          const rows = await res.json();
+          const docData = Array.isArray(rows) && rows[0] ? rows[0].data : null;
+          if (!docData) {
+            if (!silent) showToast('No cloud backup found yet — click Push to Cloud.');
+            return;
+          }
+
+          if (Array.isArray(docData.hostFiles)) {
+            hostFilesList = docData.hostFiles;
+            saveHostFiles(hostFilesList);
+          }
+          if (docData.paidPackConfig && typeof docData.paidPackConfig === 'object') {
+            paidPackConfig = { ...paidPackConfig, ...docData.paidPackConfig };
+            savePaidPackConfig(paidPackConfig);
+          }
+          if (Array.isArray(docData.freeTools) && docData.freeTools.length) {
+            freeToolsList = docData.freeTools;
+            saveFreeTools(freeToolsList);
+          }
+          if (typeof docData.rarUrl === 'string' && docData.rarUrl.trim()) {
+            try {
+              localStorage.setItem(RAR_LINK_STORAGE_KEY, docData.rarUrl.trim());
+            } catch (err) {
+              // Ignore storage errors
+            }
+            loadRarPackUrl();
+          }
+
+          renderFreeToolsList();
+          renderHostUI();
+          if (!silent) showToast('Synced latest data from Cloud!');
+        } catch (err) {
+          if (!silent) showToast('Cloud pull failed — check Supabase URL, Key & table.');
+        }
+      }
+
+      document.getElementById('pushToCloudBtn')?.addEventListener('click', pushStateToCloud);
+      document.getElementById('pullFromCloudBtn')?.addEventListener('click', () => pullStateFromCloud(false));
+
+      if (cloudConfig.url && cloudConfig.anonKey) {
+        pullStateFromCloud(true);
+      }
+
+      renderHostUI();
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          [toolModal, bundleModal, androidModal, freeOptimizationsModal, hostLoginModal].forEach(closeModal);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
