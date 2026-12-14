@@ -2506,7 +2506,7 @@
         const selectedFile = fileEl?.files?.[0] || null;
 
         const commitHostFile = (dataUrl) => {
-          hostFilesList.unshift({
+          const newEntry = {
             id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6),
             title,
             category,
@@ -2515,11 +2515,31 @@
             dataUrl: dataUrl || '',
             notes,
             addedBy: currentHostSession.email
-          });
+          };
+          hostFilesList.unshift(newEntry);
           saveHostFiles(hostFilesList);
+
+          // Also mirror into Free Optimizations when categorized under Free Optimizations so it appears right away
+          if (/free/i.test(category)) {
+            freeToolsList.unshift({
+              id: newEntry.id,
+              name: title,
+              category,
+              fileName: newEntry.fileName,
+              downloadUrl: url,
+              dataUrl: dataUrl || '',
+              desc: notes,
+              tip: 'Test in a practice lobby first and keep a backup.'
+            });
+            saveFreeTools(freeToolsList);
+          }
+
           renderHostUI();
           e.target.reset();
-          showToast(`Saved "${title}" to Host Optimize Files Vault`);
+          if (cloudConfig.url && cloudConfig.anonKey) {
+            pushStateToCloud(true);
+          }
+          showToast(`Saved "${title}" — visible in Host Vault & Search Tools!`);
         };
 
         if (selectedFile && selectedFile.size <= 2500000) {
@@ -2633,9 +2653,9 @@
             body: JSON.stringify(payload)
           });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          showToast('Pushed latest data to Supabase Cloud!');
+          if (!silent) showToast('Pushed latest data to Supabase Cloud!');
         } catch (err) {
-          showToast('Cloud push failed — check Supabase URL, Key & raptor_store table.');
+          if (!silent) showToast('Cloud push failed — check Supabase URL, Key & raptor_store table.');
         }
       }
 
