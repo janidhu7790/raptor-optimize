@@ -360,6 +360,7 @@
       <nav class="hidden xl:flex items-center gap-4 text-xs font-medium text-purple-200/85 whitespace-nowrap">
         <button id="navOptimizeToolsTabBtn" type="button" class="hover:text-white transition-colors">Optimize Tools</button>
         <button id="navPcFreePacksTabBtn" type="button" class="hover:text-white transition-colors">PC Free Packs &amp; .BATs</button>
+        <button id="navPaidEmulatorsTabBtn" type="button" class="hover:text-white transition-colors">Paid Emulators For Free</button>
         <button id="navAndroidFreeToolsTabBtn" type="button" class="hover:text-white transition-colors">Android Free Tools</button>
         <a href="#tweaks" class="hover:text-white transition-colors">Scripts</a>
         <a href="#calculators" class="hover:text-white transition-colors">Calculators</a>
@@ -429,6 +430,9 @@
         </button>
         <button id="heroPcFreePacksBtn" type="button" class="liquid-glass-pill px-6 py-3 rounded-2xl hover:brightness-110 text-white font-display font-bold text-sm sm:text-base">
           PC Free Optimize Packs
+        </button>
+        <button id="heroPaidEmulatorsBtn" type="button" class="liquid-glass-pill px-6 py-3 rounded-2xl hover:brightness-110 text-fuchsia-100 font-display font-semibold text-sm sm:text-base">
+          Paid Emulators For Free
         </button>
         <button id="heroAndroidFreeToolsBtn" type="button" class="liquid-glass-pill px-6 py-3 rounded-2xl hover:brightness-110 text-purple-100 font-display font-semibold text-sm sm:text-base">
           Android Free Tools
@@ -504,13 +508,13 @@
       </div>
     </div>
   </section>
-
-  <!-- Dedicated 3-Tab Switcher -->
+  <!-- Dedicated 4-Tab Switcher -->
   <section id="workspace-tabs" class="px-4 sm:px-6 pt-2 pb-4">
     <div class="max-w-5xl mx-auto liquid-glass rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2">
       <div class="flex flex-wrap items-center gap-2">
         <button id="tabBtnOptimizeTools" type="button" class="tab-btn-active liquid-glass-pill px-4 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm text-purple-100">Optimize Tools</button>
         <button id="tabBtnPcFreePacks" type="button" class="liquid-glass-pill px-4 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm text-purple-100 hover:text-white">PC Free Optimize Packs &amp; .BATs</button>
+        <button id="tabBtnPaidEmulators" type="button" class="liquid-glass-pill px-4 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm text-purple-100 hover:text-white">Paid Emulators For Free</button>
         <button id="tabBtnAndroidFreeTools" type="button" class="liquid-glass-pill px-4 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm text-purple-100 hover:text-white">Android Free Optimize Tools</button>
       </div>
       <span id="activeTabHint" class="text-xs text-purple-200/80 px-2">Search &amp; download optimize tools directly</span>
@@ -674,7 +678,25 @@
     </div>
   </section>
 
-  <!-- Tab 3: Android Free Optimize Tools -->
+  <!-- Tab 3: Paid Emulators For Free -->
+  <section id="paid-emulators-section" class="hidden px-4 sm:px-6 py-8">
+    <div class="max-w-5xl mx-auto liquid-glass rounded-3xl p-6 sm:p-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-white/15">
+        <div>
+          <span class="text-xs font-display uppercase tracking-widest text-cyan-300">Dedicated Emulator Tab</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">Paid Emulators For Free</h2>
+          <p class="text-xs sm:text-sm text-purple-100/80 mt-1">Direct MediaFire builds for SUKEX, EVGA 6, and E4VX — extract with WinRAR or 7-Zip before running.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <input id="paidEmulatorsFilterInput" type="text" placeholder="Filter emulators..." class="rounded-xl bg-black/55 border border-white/20 focus:border-purple-400 focus:outline-none px-3.5 py-2 text-xs text-white placeholder:text-purple-200/45" />
+          <span id="paidEmulatorsCountBadge" class="liquid-glass-pill px-3.5 py-2 rounded-xl text-xs font-semibold text-purple-200">3 emulators</span>
+        </div>
+      </div>
+      <div id="paidEmulatorsGrid" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+    </div>
+  </section>
+
+  <!-- Tab 4: Android Free Optimize Tools -->
   <section id="android-free-tools-section" class="hidden px-4 sm:px-6 py-8">
     <div class="max-w-5xl mx-auto liquid-glass rounded-3xl p-6 sm:p-8">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-white/15">
@@ -1511,6 +1533,35 @@
 
       let optimizeToolsCatalog = DEFAULT_OPTIMIZE_TOOLS.map((item) => ({ ...item }));
       let pcFreePacksList = DEFAULT_PC_FREE_PACKS.map((item) => ({ ...item }));
+      let paidEmulatorsList = [
+        {
+          id: 'emu-sukex',
+          title: 'SUKEX',
+          type: 'Emulator + PSS',
+          fileName: 'SUKEX WITH PSS.rar',
+          downloadUrl: 'https://www.mediafire.com/file/ddhzkeoydvwqopp/SUKEX+WITH+PSS.rar/file',
+          dataUrl: '',
+          notes: 'SUKEX emulator build bundled with PSS archive for low-overhead PC gaming.'
+        },
+        {
+          id: 'emu-evga6',
+          title: 'EVGA 6',
+          type: 'Emulator Pack',
+          fileName: 'EVGA_6.zip',
+          downloadUrl: 'https://www.mediafire.com/file/8r4d3rx0d9antf3/EVGA_6.zip/file',
+          dataUrl: '',
+          notes: 'EVGA 6 emulator package configured for responsive frame pacing and smooth input.'
+        },
+        {
+          id: 'emu-e4vx',
+          title: 'E4VX',
+          type: 'Emulator Build',
+          fileName: 'E4VX EMULATOR.rar',
+          downloadUrl: 'https://www.mediafire.com/file/jakvlc6bowfv470/E4VX+EMULATOR.rar/file',
+          dataUrl: '',
+          notes: 'E4VX emulator archive ready for extraction and custom graphics tuning.'
+        }
+      ];
       let androidFreeToolsList = [
         {
           id: 'android-raptor-opt-v1',
@@ -1557,6 +1608,17 @@
             downloadUrl: p.downloadUrl || '',
             dataUrl: p.dataUrl || '',
             scriptContent: p.scriptContent || ''
+          };
+        });
+        paidEmulatorsList.forEach((emu) => {
+          TOOLS_DATA['paidemu_' + emu.id] = {
+            category: emu.type || 'Paid Emulator For Free',
+            name: emu.title,
+            desc: emu.notes || 'Free emulator build archive.',
+            tip: 'Extract the archive completely before launching and scan with your AV if desired.',
+            fileName: emu.fileName || '',
+            downloadUrl: emu.downloadUrl || '',
+            dataUrl: emu.dataUrl || ''
           };
         });
         androidFreeToolsList.forEach((a) => {
@@ -1695,6 +1757,58 @@
 
       document.getElementById('pcFreePacksFilterInput')?.addEventListener('input', renderPcFreePacksList);
 
+      function renderPaidEmulatorsList() {
+        const grid = document.getElementById('paidEmulatorsGrid');
+        const badge = document.getElementById('paidEmulatorsCountBadge');
+        const filterQ = (document.getElementById('paidEmulatorsFilterInput')?.value || '').trim().toLowerCase();
+        syncDynamicToolsToSearch();
+
+        const filtered = filterQ
+          ? paidEmulatorsList.filter((emu) => `${emu.title} ${emu.type} ${emu.notes} ${emu.fileName}`.toLowerCase().includes(filterQ))
+          : paidEmulatorsList;
+
+        if (badge) badge.textContent = `${filtered.length} ${filtered.length === 1 ? 'emulator' : 'emulators'}`;
+        if (!grid) return;
+
+        grid.innerHTML = '';
+        if (!filtered.length) {
+          grid.innerHTML = `<div class="sm:col-span-2 lg:col-span-3 rounded-2xl bg-black/40 border border-white/15 p-5 text-center text-xs sm:text-sm text-purple-200/75">No emulator matches "${escapeHtml(filterQ)}".</div>`;
+          return;
+        }
+
+        filtered.forEach((emu) => {
+          const card = document.createElement('div');
+          card.className = 'tool-card rounded-2xl p-4 flex flex-col justify-between';
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-cyan-300">${escapeHtml(emu.type || 'Emulator')}</span>
+                <span class="text-[10px] text-purple-200/70 truncate max-w-[140px]">${escapeHtml(emu.fileName || 'Archive')}</span>
+              </div>
+              <div class="font-display font-bold text-base text-white mt-0.5">${escapeHtml(emu.title)}</div>
+              <p class="text-xs text-purple-100/80 mt-1.5 leading-relaxed">${escapeHtml(emu.notes || '')}</p>
+            </div>
+            <div class="mt-4 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
+              <button type="button" data-dl-paid-emu="${escapeHtml(emu.id)}" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-400 hover:to-purple-400 text-white text-xs font-display font-bold border border-white/25">Download ↓</button>
+              <button type="button" data-info-paid-emu="${escapeHtml('paidemu_' + emu.id)}" class="text-xs font-semibold text-purple-200 hover:text-white">Details</button>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        grid.querySelectorAll('[data-dl-paid-emu]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const found = paidEmulatorsList.find((emu) => emu.id === btn.getAttribute('data-dl-paid-emu'));
+            if (found) triggerDirectDownload(found);
+          });
+        });
+        grid.querySelectorAll('[data-info-paid-emu]').forEach((btn) => {
+          btn.addEventListener('click', () => openToolModalByKey(btn.getAttribute('data-info-paid-emu')));
+        });
+      }
+
+      document.getElementById('paidEmulatorsFilterInput')?.addEventListener('input', renderPaidEmulatorsList);
+
       function renderAndroidFreeToolsList() {
         const grid = document.getElementById('androidFreeToolsGrid');
         const badge = document.getElementById('androidFreeToolsCountBadge');
@@ -1739,7 +1853,7 @@
 
         grid.querySelectorAll('[data-dl-android-tool]').forEach((btn) => {
           btn.addEventListener('click', () => {
-            const found = androidFreeToolsList.find((a) => a.id === btn.getAttribute('data-dl-android-tool'));
+            const found = androidFreeToolsList.find((t) => t.id === btn.getAttribute('data-dl-android-tool'));
             if (found) triggerDirectDownload(found);
           });
         });
@@ -1748,45 +1862,57 @@
       document.getElementById('androidFreeFilterInput')?.addEventListener('input', renderAndroidFreeToolsList);
       document.getElementById('androidFreeTypeFilterSelect')?.addEventListener('change', renderAndroidFreeToolsList);
 
-      // 3-Tab Switcher
+      // 4-Tab Switcher
       const tabBtnOptimizeTools = document.getElementById('tabBtnOptimizeTools');
       const tabBtnPcFreePacks = document.getElementById('tabBtnPcFreePacks');
+      const tabBtnPaidEmulators = document.getElementById('tabBtnPaidEmulators');
       const tabBtnAndroidFreeTools = document.getElementById('tabBtnAndroidFreeTools');
       const packsSection = document.getElementById('packs');
       const pcFreePacksSection = document.getElementById('pc-free-packs-section');
+      const paidEmulatorsSection = document.getElementById('paid-emulators-section');
       const androidFreeToolsSection = document.getElementById('android-free-tools-section');
       const activeTabHint = document.getElementById('activeTabHint');
 
       function activateWorkspaceTab(mode, shouldScroll) {
         const isPcFree = mode === 'pc-free';
+        const isPaidEmulators = mode === 'paid-emulators';
         const isAndroidFree = mode === 'android-free';
-        const isTools = !isPcFree && !isAndroidFree;
+        const isTools = !isPcFree && !isPaidEmulators && !isAndroidFree;
 
         tabBtnOptimizeTools?.classList.toggle('tab-btn-active', isTools);
         tabBtnPcFreePacks?.classList.toggle('tab-btn-active', isPcFree);
+        tabBtnPaidEmulators?.classList.toggle('tab-btn-active', isPaidEmulators);
         tabBtnAndroidFreeTools?.classList.toggle('tab-btn-active', isAndroidFree);
 
         packsSection?.classList.toggle('hidden', !isTools);
         pcFreePacksSection?.classList.toggle('hidden', !isPcFree);
+        paidEmulatorsSection?.classList.toggle('hidden', !isPaidEmulators);
         androidFreeToolsSection?.classList.toggle('hidden', !isAndroidFree);
 
         if (activeTabHint) {
-          activeTabHint.textContent = isPcFree
-            ? 'PC Free Optimize Packs & .BATs — direct downloads'
-            : (isAndroidFree ? 'Android Free Optimize Tools — dedicated Android presets & ADB tweaks' : 'Search & download optimize tools directly');
+          if (isPcFree) activeTabHint.textContent = 'PC Free Optimize Packs & .BATs — direct downloads';
+          else if (isPaidEmulators) activeTabHint.textContent = 'Paid Emulators For Free — SUKEX, EVGA 6 & E4VX';
+          else if (isAndroidFree) activeTabHint.textContent = 'Android Free Optimize Tools — dedicated Android presets & ADB tweaks';
+          else activeTabHint.textContent = 'Search & download optimize tools directly';
         }
         if (shouldScroll) {
-          (isPcFree ? pcFreePacksSection : (isAndroidFree ? androidFreeToolsSection : packsSection))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const targetEl = isPcFree
+            ? pcFreePacksSection
+            : (isPaidEmulators ? paidEmulatorsSection : (isAndroidFree ? androidFreeToolsSection : packsSection));
+          targetEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       }
 
       tabBtnOptimizeTools?.addEventListener('click', () => activateWorkspaceTab('tools', false));
       tabBtnPcFreePacks?.addEventListener('click', () => activateWorkspaceTab('pc-free', false));
+      tabBtnPaidEmulators?.addEventListener('click', () => activateWorkspaceTab('paid-emulators', false));
       tabBtnAndroidFreeTools?.addEventListener('click', () => activateWorkspaceTab('android-free', false));
       document.getElementById('navOptimizeToolsTabBtn')?.addEventListener('click', () => activateWorkspaceTab('tools', true));
       document.getElementById('navPcFreePacksTabBtn')?.addEventListener('click', () => activateWorkspaceTab('pc-free', true));
+      document.getElementById('navPaidEmulatorsTabBtn')?.addEventListener('click', () => activateWorkspaceTab('paid-emulators', true));
       document.getElementById('navAndroidFreeToolsTabBtn')?.addEventListener('click', () => activateWorkspaceTab('android-free', true));
       document.getElementById('heroPcFreePacksBtn')?.addEventListener('click', () => activateWorkspaceTab('pc-free', true));
+      document.getElementById('heroPaidEmulatorsBtn')?.addEventListener('click', () => activateWorkspaceTab('paid-emulators', true));
       document.getElementById('heroAndroidFreeToolsBtn')?.addEventListener('click', () => activateWorkspaceTab('android-free', true));
       activateWorkspaceTab('tools', false);
 
@@ -1934,6 +2060,7 @@
       function renderAllCatalogs() {
         renderOptimizeToolsCatalog();
         renderPcFreePacksList();
+        renderPaidEmulatorsList();
         renderAndroidFreeToolsList();
         applySocialLinksToDom();
       }
@@ -1975,6 +2102,7 @@
           if (remoteData && typeof remoteData === 'object') {
             if (Array.isArray(remoteData.optimizeToolsCatalog) && remoteData.optimizeToolsCatalog.length) optimizeToolsCatalog = remoteData.optimizeToolsCatalog;
             if (Array.isArray(remoteData.pcFreePacks) && remoteData.pcFreePacks.length) pcFreePacksList = remoteData.pcFreePacks;
+            if (Array.isArray(remoteData.paidEmulators) && remoteData.paidEmulators.length) paidEmulatorsList = remoteData.paidEmulators;
             if (Array.isArray(remoteData.androidFreeTools) && remoteData.androidFreeTools.length) androidFreeToolsList = remoteData.androidFreeTools;
             if (remoteData.paidPackConfig && typeof remoteData.paidPackConfig === 'object') paidPackConfig = { ...paidPackConfig, ...remoteData.paidPackConfig };
             if (remoteData.socialLinks && typeof remoteData.socialLinks === 'object') {
